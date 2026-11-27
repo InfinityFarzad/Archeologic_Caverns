@@ -17,6 +17,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.level.levelgen.GenerationStep;
@@ -24,15 +26,18 @@ import org.architectum_workshop.archeologic_caverns.client.init.ACParticles;
 import org.architectum_workshop.archeologic_caverns.common.init.*;
 import org.architectum_workshop.archeologic_caverns.common.item.AmethystGreataxeItem;
 import org.architectum_workshop.archeologic_caverns.common.item.CleaverItem;
+import org.architectum_workshop.archeologic_caverns.common.reload_listener.ItemWorthReloadListener;
 import org.architectum_workshop.archeologic_caverns.common.util.CleaverUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.HashMap;
 
 public class ArcheologicCaverns implements ModInitializer {
     public static final String MOD_ID = "archeologic_caverns";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     //public static final List<UUID> uuids = List.of(UUID.fromString("74942ff65f8d4492b723dc82755e3440"), UUID.fromString(""), UUID.fromString(""), UUID.fromString(""), UUID.fromString(""), UUID.fromString(""));
-
+    public static HashMap<Identifier, Double> WORTH = new HashMap<>();
 
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(MOD_ID, path);
@@ -40,10 +45,11 @@ public class ArcheologicCaverns implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        ACBlocks.init();
         ACCreativeTabs.init();
         ACItems.init();
         ACEntities.init();
+        ACBlockEntities.init();
+        ACBlocks.init();
         ACTags.init();
         ACFeatures.init();
         ACComponents.init();
@@ -73,6 +79,13 @@ public class ArcheologicCaverns implements ModInitializer {
                 ACPlacedFeatures.AMBER_COLUMN_PLACED_FEATURE
         );
 
+        BiomeModifications.addFeature(
+                BiomeSelectors.foundInOverworld().and(BiomeSelectors.includeByKey(ACBiomes.AMBER_CAVES)),
+                GenerationStep.Decoration.RAW_GENERATION,
+                ACPlacedFeatures.AMBER_CAVE_DEEPSLATE_BLOB
+        );
+
+        ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(id("item_worth"), new ItemWorthReloadListener());
         DefaultItemComponentEvents.MODIFY.register((context) -> context.modify(ACItems.CLEAVER, i -> i.set(DataComponents.WEAPON, new Weapon(2, 1.8f))));
         FabricLoader.getInstance().getModContainer(MOD_ID).ifPresent(modContainer -> ResourceLoader.registerBuiltinPack(id("copper_reforged"), modContainer, Component.literal("Copper Reforged"), PackActivationType.DEFAULT_ENABLED));
     }

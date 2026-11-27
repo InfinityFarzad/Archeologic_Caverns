@@ -45,6 +45,7 @@ public interface ACBlocks {
 
     Block CHISELED_DRIPSTONE = register("chiseled_dripstone", Block::new, BlockBehaviour.Properties.ofFullCopy(DRIPSTONE_BRICKS), true);
     Block AMBER_BLOCK = register("amber_block", Block::new, BlockBehaviour.Properties.ofFullCopy(GLASS).lightLevel((_) -> 12), true);
+    Block AVENTURINE = register("aventurine", Block::new, BlockBehaviour.Properties.ofFullCopy(DEEPSLATE));
 
     // Calcite
 

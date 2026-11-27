@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east, half=top": {
+      "model": "archeologic_caverns:block/altar",
+      "y": 270
+    },
+    "facing=east,half=bottom": {
+      "model": "archeologic_caverns:block/empty",
+      "y": 270
+    },
+    "facing=north,half=top": {
+      "model": "archeologic_caverns:block/altar",
+      "y": 180
+    },
+    "facing=north,half=bottom": {
+      "model": "archeologic_caverns:block/empty",
+      "y": 180
+    },
+    "facing=south,half=top": {
+      "model": "archeologic_caverns:block/altar"
+    },
+    "facing=south,half=bottom": {
+      "model": "archeologic_caverns:block/empty"
+    },
+    "facing=west,half=top": {
+      "model": "archeologic_caverns:block/altar",
+      "y": 90
+    },
+    "facing=west,half=bottom": {
+      "model": "archeologic_caverns:block/empty",
+      "y": 90
+    }
+  }
+}

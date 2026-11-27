@@ -2,6 +2,7 @@ package org.architectum_workshop.archeologic_caverns.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
@@ -130,7 +131,10 @@ public class ACBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(
                         ACBlocks.SOUL_BRAZIER,
                         ACBlocks.BRAZIER
-                );
+                ).add(ACBlocks.AVENTURINE);
+        valueLookupBuilder(
+                ConventionalBlockTags.STONES
+        ).add(ACBlocks.AVENTURINE);
         valueLookupBuilder(BlockTags.LANTERNS).add(ACBlocks.DEEPSLATE_LANTERN, ACBlocks.CALCITE_LANTERN, ACBlocks.DRIPSTONE_LANTERN, ACBlocks.SALT_LANTERN);
         valueLookupBuilder(ACTags.Blocks.SALT_REPLACEABLE).add(Blocks.SAND).add(Blocks.GRAVEL);
     }

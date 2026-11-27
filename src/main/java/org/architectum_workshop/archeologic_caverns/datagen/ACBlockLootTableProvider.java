@@ -28,6 +28,8 @@ public class ACBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ACBlocks.BRAZIER);
         dropSelf(ACBlocks.SOUL_BRAZIER);
 
+        dropSelf(ACBlocks.AVENTURINE);
+
         dropSelf(ACBlocks.POLISHED_CALCITE);
         dropSelf(ACBlocks.POLISHED_CALCITE_WALL);
         dropSelf(ACBlocks.POLISHED_CALCITE_STAIRS);

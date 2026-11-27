@@ -7,7 +7,7 @@
         "max_inclusive": 19,
         "min_inclusive": 3
       },
-      "floor_to_ceiling_search_range": 30,
+      "floor_to_ceiling_search_range": 18,
       "height_scale": {
         "type": "minecraft:uniform",
         "max_exclusive": 2.0,

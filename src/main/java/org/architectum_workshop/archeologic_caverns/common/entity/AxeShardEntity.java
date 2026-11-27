@@ -22,7 +22,6 @@ public class AxeShardEntity extends AbstractArrow {
 
     private int timeLeft = 60;
     private Entity target = null;
-    public boolean isInTarget = false;
 
     public AxeShardEntity(EntityType<AxeShardEntity> axeShardEntityEntityType, Level level) {
         super(axeShardEntityEntityType, level);
@@ -30,14 +29,16 @@ public class AxeShardEntity extends AbstractArrow {
 
     public AxeShardEntity(ServerLevel level, LivingEntity owner, ItemStack stack) {
         super(ACEntities.AXE_SHARD, owner, level, stack, null);
+        this.setXRot(owner.getXRot());
+        this.setYRot(owner.getYRot());
         this.setOwner(owner);
     }
 
     @Override
     protected void onHitEntity(EntityHitResult hitResult) {
         super.onHitEntity(hitResult);
-        isInTarget = true;
         target=hitResult.getEntity();
+        onBreak(hitResult.getLocation());
     }
 
     @Override

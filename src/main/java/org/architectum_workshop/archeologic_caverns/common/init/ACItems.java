@@ -1,7 +1,7 @@
 package org.architectum_workshop.archeologic_caverns.common.init;
 
 import net.akws.chiseled_lib.common.item.component.ItemHighlightComponent;
-import net.akws.chiseled_lib.common.registries.ChiseledLibComponents;
+import net.akws.chiseled_lib.common.init.ChiseledLibComponents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;

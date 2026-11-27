@@ -18,6 +18,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.LargeDripstoneConfiguration;
 import net.minecraft.world.phys.Vec3;
+import org.architectum_workshop.archeologic_caverns.common.init.ACBlocks;
 import org.architectum_workshop.archeologic_caverns.common.worldgen.feature.config.LargeColumnFeatureConfig;
 import org.jspecify.annotations.Nullable;
 
@@ -41,7 +42,7 @@ public class LargeColumnFeature extends Feature<LargeColumnFeatureConfig> {
         if (!isEmptyOrWater(level, origin)) {
             return false;
         }
-        Optional<Column> column = Column.scan(level, origin, config.floorToCeilingSearchRange, DripstoneUtils::isEmptyOrWater, DripstoneUtils::isDripstoneBaseOrLava);
+        Optional<Column> column = Column.scan(level, origin, config.floorToCeilingSearchRange, DripstoneUtils::isEmptyOrWater, LargeColumnFeature::isDripstoneBaseOrLava);
         if (column.isEmpty() || !(column.get() instanceof Column.Range columnRange)) {
             return false;
         }
@@ -202,5 +203,9 @@ public class LargeColumnFeature extends Feature<LargeColumnFeatureConfig> {
             return false;
         }
         return true;
+    }
+
+    public static boolean isDripstoneBaseOrLava(final BlockState state) {
+        return DripstoneUtils.isDripstoneBaseOrLava(state) || state.is(ACBlocks.AVENTURINE);
     }
 }

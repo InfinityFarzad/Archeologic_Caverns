@@ -30,7 +30,6 @@ public class DripstoneDrillItem extends Item implements ArtifactTooltipImpl {
     @Override
     public void onUseTick(Level level, LivingEntity livingEntity, ItemStack itemStack, int ticksRemaining) {
         super.onUseTick(level, livingEntity, itemStack, ticksRemaining);
-        ScreenShakeHelper.createLocalScreenshake(2,livingEntity.position() , 2.5f, 1, level);
     }
 
     @Override

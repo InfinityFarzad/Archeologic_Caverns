@@ -31,6 +31,7 @@ public class ACModelProvider extends FabricModelProvider {
         blockModelGenerators.family(ACBlocks.SALT_BRICKS).wall(ACBlocks.SALT_BRICK_WALL).slab(ACBlocks.SALT_BRICK_SLAB).stairs(ACBlocks.SALT_BRICK_STAIRS);
         blockModelGenerators.family(ACBlocks.POLISHED_SALT).wall(ACBlocks.POLISHED_SALT_WALL).slab(ACBlocks.POLISHED_SALT_SLAB).stairs(ACBlocks.POLISHED_SALT_STAIRS);
         blockModelGenerators.createTrivialCube(ACBlocks.POTENT_SALT);
+        blockModelGenerators.createTrivialCube(ACBlocks.AVENTURINE);
 
     }
 
