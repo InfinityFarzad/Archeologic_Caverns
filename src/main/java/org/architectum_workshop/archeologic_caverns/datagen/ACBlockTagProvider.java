@@ -32,7 +32,12 @@ public class ACBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                         ACBlocks.POLISHED_SALT_WALL,
                         ACBlocks.SALT_BRICK_WALL,
                         ACBlocks.SALT_WALL
-                );
+                ).add(
+                        ACBlocks.POLISHED_AVENTURINE_WALL,
+                        ACBlocks.AVENTURINE_BRICK_WALL,
+                        ACBlocks.AVENTURINE_WALL
+                )
+        ;
 
 
         valueLookupBuilder(BlockTags.SLABS)
@@ -47,7 +52,14 @@ public class ACBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 ).add(
                         ACBlocks.SALT_SLAB,
                         ACBlocks.SALT_BRICK_SLAB,
-                        ACBlocks.POLISHED_SALT_SLAB);
+                        ACBlocks.POLISHED_SALT_SLAB
+                ).add(
+                        ACBlocks.AVENTURINE_SLAB,
+                        ACBlocks.AVENTURINE_BRICK_SLAB,
+                        ACBlocks.POLISHED_AVENTURINE_SLAB
+                )
+
+        ;
 
         valueLookupBuilder(BlockTags.STAIRS)
                 .add(
@@ -61,10 +73,16 @@ public class ACBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                         ACBlocks.CALCITE_TILE_STAIRS
                 )
                 .add(
-                        ACBlocks.SALT_SLAB,
-                        ACBlocks.SALT_BRICK_SLAB,
-                        ACBlocks.POLISHED_SALT_SLAB
-                );
+                        ACBlocks.SALT_STAIRS,
+                        ACBlocks.SALT_BRICK_STAIRS,
+                        ACBlocks.POLISHED_SALT_STAIRS
+                )
+                .add(
+                        ACBlocks.AVENTURINE_STAIRS,
+                        ACBlocks.POLISHED_AVENTURINE_STAIRS,
+                        ACBlocks.AVENTURINE_BRICK_STAIRS
+                )
+        ;
 
         valueLookupBuilder(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(
@@ -79,7 +97,11 @@ public class ACBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                         ACBlocks.POLISHED_SALT_WALL,
                         ACBlocks.POLISHED_SALT,
                         ACBlocks.POLISHED_SALT_STAIRS,
-                        ACBlocks.POLISHED_SALT_SLAB
+                        ACBlocks.POLISHED_SALT_SLAB,
+                        ACBlocks.POLISHED_AVENTURINE_WALL,
+                        ACBlocks.POLISHED_AVENTURINE,
+                        ACBlocks.POLISHED_AVENTURINE_STAIRS,
+                        ACBlocks.POLISHED_AVENTURINE_SLAB
 
                 )
                 .add(
@@ -94,7 +116,11 @@ public class ACBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                         ACBlocks.SALT_BRICKS,
                         ACBlocks.SALT_BRICK_WALL,
                         ACBlocks.SALT_BRICK_SLAB,
-                        ACBlocks.SALT_BRICK_STAIRS
+                        ACBlocks.SALT_BRICK_STAIRS,
+                        ACBlocks.AVENTURINE_BRICKS,
+                        ACBlocks.AVENTURINE_BRICK_WALL,
+                        ACBlocks.AVENTURINE_BRICK_SLAB,
+                        ACBlocks.AVENTURINE_BRICK_STAIRS
                 ).add(
                         ACBlocks.DRIPSTONE_TILES,
                         ACBlocks.DRIPSTONE_TILE_WALL,
@@ -129,9 +155,15 @@ public class ACBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                         ACBlocks.SALT_PRESSURE_PLATE
                 )
                 .add(
+                        ACBlocks.AVENTURINE_SLAB,
+                        ACBlocks.AVENTURINE_STAIRS,
+                        ACBlocks.AVENTURINE,
+                        ACBlocks.AVENTURINE_WALL
+                )
+                .add(
                         ACBlocks.SOUL_BRAZIER,
                         ACBlocks.BRAZIER
-                ).add(ACBlocks.AVENTURINE);
+                );
         valueLookupBuilder(
                 ConventionalBlockTags.STONES
         ).add(ACBlocks.AVENTURINE);

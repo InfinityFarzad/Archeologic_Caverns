@@ -8,6 +8,9 @@
     "archeologic_caverns:calcite_tile_slab",
     "archeologic_caverns:salt_slab",
     "archeologic_caverns:salt_brick_slab",
-    "archeologic_caverns:polished_salt_slab"
+    "archeologic_caverns:polished_salt_slab",
+    "archeologic_caverns:aventurine_slab",
+    "archeologic_caverns:aventurine_brick_slab",
+    "archeologic_caverns:polished_aventurine_slab"
   ]
 }

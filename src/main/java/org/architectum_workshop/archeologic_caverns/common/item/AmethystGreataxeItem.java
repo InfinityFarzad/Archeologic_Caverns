@@ -1,15 +1,9 @@
 package org.architectum_workshop.archeologic_caverns.common.item;
 
-import net.akws.chiseled_lib.client.camera.screenshake.ScreenShakeHelper;
-import net.akws.chiseled_lib.common.ChiseledLib;
 import net.akws.chiseled_lib.common.interfaces.item.CustomAttackItem;
 import net.akws.chiseled_lib.common.interfaces.item.CustomEffectsItem;
-import net.akws.chiseled_lib.common.interfaces.mixin_interface.TimerInterface;
-import net.akws.chiseled_lib.common.system.timer.Timer;
-import net.akws.chiseled_lib.common.util.TimerUtil;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -19,19 +13,19 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
-import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
 import org.architectum_workshop.archeologic_caverns.common.entity.AxeShardEntity;
-import org.architectum_workshop.archeologic_caverns.common.init.ACAttachments;
 import org.architectum_workshop.archeologic_caverns.common.init.ACComponents;
-import org.architectum_workshop.archeologic_caverns.common.init.ACEntities;
 import org.architectum_workshop.archeologic_caverns.common.init.ACTags;
 import org.architectum_workshop.archeologic_caverns.common.item.impl.ArtifactTooltipImpl;
 import org.jspecify.annotations.Nullable;
@@ -39,7 +33,6 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 
 public class AmethystGreataxeItem extends AxeItem implements ArtifactTooltipImpl, CustomEffectsItem, CustomAttackItem {
-    public static final Identifier TIMER_ID = ArcheologicCaverns.id("axe_repair_timer");
 
     public AmethystGreataxeItem(Properties properties, float attackDamage, float attackSpeed) {
         super(new ToolMaterial(BlockTags.INCORRECT_FOR_COPPER_TOOL, 520, 1561, 0.0f, 15, ACTags.Items.AMETHYST_TOOL_REPAIRABLE), attackDamage, attackSpeed, properties.component(ACComponents.GREATAXE_SHATTERED, 0.f).component(ACComponents.GREATAXE_CHARGE, false));
@@ -50,18 +43,55 @@ public class AmethystGreataxeItem extends AxeItem implements ArtifactTooltipImpl
         return !knockbackAttack && !criticalHit && cooldownPassed;
     }
 
+    private float getCharge(ItemStack stack) {
+        return stack.getOrDefault(ACComponents.GREATAXE_SHATTERED, 0.f);
+    }
+
+    private boolean canRegenerateAxe(Player player) {
+        return player.hasInfiniteMaterials() || player.getInventory().contains(ACTags.Items.AMETHYST_TOOL_REPAIRABLE);
+    }
+
+    private void processAmo(Player player, Level level) {
+        Inventory playerInv = player.getInventory();
+        int slot = -1;
+        boolean found = false;
+
+        if (player.hasInfiniteMaterials()) {
+            return;
+        }
+
+        for (int i = 0; i < Inventory.INVENTORY_SIZE; i++) {
+            ItemStack stack = playerInv.getItem(i);
+            if (stack.is(ACTags.Items.AMETHYST_TOOL_REPAIRABLE)) {
+                found = true;
+                slot = i;
+            }
+        }
+
+        if (found) {
+            ItemStack foundStack = playerInv.getItem(slot);
+            playerInv.setItem(slot, foundStack.copyWithCount(foundStack.getCount() - 1));
+        }
+
+    }
+
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
 
-        if (stack.get(ACComponents.GREATAXE_SHATTERED) <=0) {
-            stack.set(ACComponents.GREATAXE_SHATTERED, 0.f);
-            stack.set(ACComponents.GREATAXE_CHARGE, true);
-            player.getCooldowns().addCooldown(stack, 15);
+        if (getCharge(stack) <=0) {
+            if (canRegenerateAxe(player)) {
+                stack.set(ACComponents.GREATAXE_SHATTERED, 0.f);
+                stack.set(ACComponents.GREATAXE_CHARGE, true);
+                player.getCooldowns().addCooldown(stack, 15);
+                if (level instanceof ServerLevel serverLevel) {
+                    processAmo(player, level);
+                }
+            }
             player.playSound(SoundEvents.AMETHYST_BLOCK_PLACE);
 
         } else {
-            stack.set(ACComponents.GREATAXE_SHATTERED, stack.get(ACComponents.GREATAXE_SHATTERED) - 10.f);
+            stack.set(ACComponents.GREATAXE_SHATTERED, getCharge(stack) - 10.f);
             player.playSound(SoundEvents.AMETHYST_CLUSTER_HIT);
             player.swing(hand);
 
@@ -79,7 +109,7 @@ public class AmethystGreataxeItem extends AxeItem implements ArtifactTooltipImpl
     @Override
     public void inventoryTick(ItemStack itemStack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot) {
         super.inventoryTick(itemStack, level, owner, slot);
-        float i = itemStack.get(ACComponents.GREATAXE_SHATTERED);
+        float i = getCharge(itemStack);
 
         if (i != 40.f && itemStack.getOrDefault(ACComponents.GREATAXE_CHARGE, false)) {
             itemStack.set(ACComponents.GREATAXE_SHATTERED, Math.clamp(i + 8, 0, 40));

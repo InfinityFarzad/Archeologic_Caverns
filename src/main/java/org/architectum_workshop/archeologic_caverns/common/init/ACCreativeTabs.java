@@ -103,6 +103,22 @@ public interface ACCreativeTabs {
                 output.accept(ACBlocks.DEEPSLATE_LANTERN);
                 output.accept(Blocks.DEEPSLATE);
 
+                output.accept(ACBlocks.AVENTURINE);
+                output.accept(ACBlocks.AVENTURINE_STAIRS);
+                output.accept(ACBlocks.AVENTURINE_SLAB);
+                output.accept(ACBlocks.AVENTURINE_WALL);
+                output.accept(ACBlocks.POLISHED_AVENTURINE);
+                output.accept(ACBlocks.POLISHED_AVENTURINE_STAIRS);
+                output.accept(ACBlocks.POLISHED_AVENTURINE_SLAB);
+                output.accept(ACBlocks.POLISHED_AVENTURINE_WALL);
+                output.accept(ACBlocks.AVENTURINE_BRICKS);
+                output.accept(ACBlocks.AVENTURINE_BRICK_STAIRS);
+                output.accept(ACBlocks.AVENTURINE_BRICK_SLAB);
+                output.accept(ACBlocks.AVENTURINE_BRICK_WALL);
+
+
+
+
                 output.accept(ACBlocks.SALT_BLOCK);
                 output.accept(ACBlocks.SALT_STAIRS);
                 output.accept(ACBlocks.SALT_SLAB);

@@ -29,6 +29,19 @@ public class ACBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ACBlocks.SOUL_BRAZIER);
 
         dropSelf(ACBlocks.AVENTURINE);
+        dropSelf(ACBlocks.AVENTURINE_WALL);
+        dropSelf(ACBlocks.AVENTURINE_STAIRS);
+        add(ACBlocks.AVENTURINE_SLAB, createSlabItemTable(ACBlocks.POLISHED_AVENTURINE_SLAB));
+
+        dropSelf(ACBlocks.POLISHED_AVENTURINE);
+        dropSelf(ACBlocks.POLISHED_AVENTURINE_WALL);
+        dropSelf(ACBlocks.POLISHED_AVENTURINE_STAIRS);
+        add(ACBlocks.POLISHED_AVENTURINE_SLAB, createSlabItemTable(ACBlocks.POLISHED_AVENTURINE_SLAB));
+
+        dropSelf(ACBlocks.AVENTURINE_BRICKS);
+        add(ACBlocks.AVENTURINE_BRICK_SLAB, createSlabItemTable(ACBlocks.AVENTURINE_BRICK_SLAB));
+        dropSelf(ACBlocks.AVENTURINE_BRICK_STAIRS);
+        dropSelf(ACBlocks.AVENTURINE_BRICK_WALL);
 
         dropSelf(ACBlocks.POLISHED_CALCITE);
         dropSelf(ACBlocks.POLISHED_CALCITE_WALL);

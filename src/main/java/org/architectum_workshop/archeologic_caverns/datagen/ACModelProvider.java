@@ -20,6 +20,10 @@ public class ACModelProvider extends FabricModelProvider {
         blockModelGenerators.family(ACBlocks.DRIPSTONE_BRICKS).wall(ACBlocks.DRIPSTONE_BRICK_WALL).slab(ACBlocks.DRIPSTONE_BRICK_SLAB).stairs(ACBlocks.DRIPSTONE_BRICK_STAIRS);
         blockModelGenerators.family(ACBlocks.DRIPSTONE_TILES).wall(ACBlocks.DRIPSTONE_TILE_WALL).slab(ACBlocks.DRIPSTONE_TILE_SLAB).stairs(ACBlocks.DRIPSTONE_TILE_STAIRS);
 
+        blockModelGenerators.family(ACBlocks.AVENTURINE).slab(ACBlocks.AVENTURINE_SLAB).stairs(ACBlocks.AVENTURINE_STAIRS).wall(ACBlocks.AVENTURINE_WALL);
+        blockModelGenerators.family(ACBlocks.POLISHED_AVENTURINE).slab(ACBlocks.POLISHED_AVENTURINE_SLAB).stairs(ACBlocks.POLISHED_AVENTURINE_STAIRS).wall(ACBlocks.POLISHED_AVENTURINE_WALL);
+        blockModelGenerators.family(ACBlocks.AVENTURINE_BRICKS).wall(ACBlocks.AVENTURINE_BRICK_WALL).slab(ACBlocks.AVENTURINE_BRICK_SLAB).stairs(ACBlocks.AVENTURINE_BRICK_STAIRS);
+
         blockModelGenerators.family(ACBlocks.POLISHED_CALCITE).slab(ACBlocks.POLISHED_CALCITE_SLAB).stairs(ACBlocks.POLISHED_CALCITE_STAIRS).wall(ACBlocks.POLISHED_CALCITE_WALL);
         blockModelGenerators.family(ACBlocks.CALCITE_BRICKS).wall(ACBlocks.CALCITE_BRICK_WALL).slab(ACBlocks.CALCITE_BRICK_SLAB).stairs(ACBlocks.CALCITE_BRICK_STAIRS);
         blockModelGenerators.family(ACBlocks.CALCITE_TILES).wall(ACBlocks.CALCITE_TILE_WALL).slab(ACBlocks.CALCITE_TILE_SLAB).stairs(ACBlocks.CALCITE_TILE_STAIRS);
@@ -31,7 +35,7 @@ public class ACModelProvider extends FabricModelProvider {
         blockModelGenerators.family(ACBlocks.SALT_BRICKS).wall(ACBlocks.SALT_BRICK_WALL).slab(ACBlocks.SALT_BRICK_SLAB).stairs(ACBlocks.SALT_BRICK_STAIRS);
         blockModelGenerators.family(ACBlocks.POLISHED_SALT).wall(ACBlocks.POLISHED_SALT_WALL).slab(ACBlocks.POLISHED_SALT_SLAB).stairs(ACBlocks.POLISHED_SALT_STAIRS);
         blockModelGenerators.createTrivialCube(ACBlocks.POTENT_SALT);
-        blockModelGenerators.createTrivialCube(ACBlocks.AVENTURINE);
+
 
     }
 

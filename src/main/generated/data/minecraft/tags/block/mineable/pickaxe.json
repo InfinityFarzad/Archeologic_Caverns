@@ -12,6 +12,10 @@
     "archeologic_caverns:polished_salt",
     "archeologic_caverns:polished_salt_stairs",
     "archeologic_caverns:polished_salt_slab",
+    "archeologic_caverns:polished_aventurine_wall",
+    "archeologic_caverns:polished_aventurine",
+    "archeologic_caverns:polished_aventurine_stairs",
+    "archeologic_caverns:polished_aventurine_slab",
     "archeologic_caverns:dripstone_bricks",
     "archeologic_caverns:dripstone_brick_wall",
     "archeologic_caverns:dripstone_brick_slab",
@@ -24,6 +28,10 @@
     "archeologic_caverns:salt_brick_wall",
     "archeologic_caverns:salt_brick_slab",
     "archeologic_caverns:salt_brick_stairs",
+    "archeologic_caverns:aventurine_bricks",
+    "archeologic_caverns:aventurine_brick_wall",
+    "archeologic_caverns:aventurine_brick_slab",
+    "archeologic_caverns:aventurine_brick_stairs",
     "archeologic_caverns:dripstone_tiles",
     "archeologic_caverns:dripstone_tile_wall",
     "archeologic_caverns:dripstone_tile_slab",
@@ -47,8 +55,11 @@
     "archeologic_caverns:salt_wall",
     "archeologic_caverns:potent_salt",
     "archeologic_caverns:salt_pressure_plate",
+    "archeologic_caverns:aventurine_slab",
+    "archeologic_caverns:aventurine_stairs",
+    "archeologic_caverns:aventurine",
+    "archeologic_caverns:aventurine_wall",
     "archeologic_caverns:soul_brazier",
-    "archeologic_caverns:brazier",
-    "archeologic_caverns:aventurine"
+    "archeologic_caverns:brazier"
   ]
 }

@@ -42,10 +42,24 @@ public interface ACBlocks {
     Block DRIPSTONE_TILE_SLAB = createSlabBlock("dripstone_tile_slab", DRIPSTONE_TILES);
     Block DRIPSTONE_TILE_WALL = register("dripstone_tile_wall", WallBlock::new, BlockBehaviour.Properties.ofFullCopy(DRIPSTONE_TILES), true);
 
+    Block AVENTURINE = register("aventurine", Block::new, BlockBehaviour.Properties.ofFullCopy(DEEPSLATE));
+    Block AVENTURINE_STAIRS = createStairsBlock("aventurine_stairs", AVENTURINE);
+    Block AVENTURINE_SLAB = createSlabBlock("aventurine_slab", AVENTURINE);
+    Block AVENTURINE_WALL = register("aventurine_wall", WallBlock::new, BlockBehaviour.Properties.of(), true);
+
+    Block POLISHED_AVENTURINE = register("polished_aventurine", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.DRIPSTONE_BLOCK), true);
+    Block POLISHED_AVENTURINE_STAIRS = createStairsBlock("polished_aventurine_stairs", POLISHED_AVENTURINE);
+    Block POLISHED_AVENTURINE_SLAB = createSlabBlock("polished_aventurine_slab", POLISHED_AVENTURINE);
+    Block POLISHED_AVENTURINE_WALL = register("polished_aventurine_wall", WallBlock::new, BlockBehaviour.Properties.of(), true);
+
+    Block AVENTURINE_BRICKS = register("aventurine_bricks", Block::new, BlockBehaviour.Properties.ofFullCopy(DEEPSLATE), true);
+    Block AVENTURINE_BRICK_STAIRS = createStairsBlock("aventurine_brick_stairs", AVENTURINE_BRICKS);
+    Block AVENTURINE_BRICK_SLAB = createSlabBlock("aventurine_brick_slab", AVENTURINE_BRICKS);
+    Block AVENTURINE_BRICK_WALL = register("aventurine_brick_wall", WallBlock::new, BlockBehaviour.Properties.ofFullCopy(AVENTURINE_BRICKS), true);
+
 
     Block CHISELED_DRIPSTONE = register("chiseled_dripstone", Block::new, BlockBehaviour.Properties.ofFullCopy(DRIPSTONE_BRICKS), true);
     Block AMBER_BLOCK = register("amber_block", Block::new, BlockBehaviour.Properties.ofFullCopy(GLASS).lightLevel((_) -> 12), true);
-    Block AVENTURINE = register("aventurine", Block::new, BlockBehaviour.Properties.ofFullCopy(DEEPSLATE));
 
     // Calcite
 
