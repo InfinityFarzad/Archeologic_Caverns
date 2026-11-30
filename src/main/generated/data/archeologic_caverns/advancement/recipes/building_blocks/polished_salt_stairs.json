@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_salt_block": {
+    "has_polished_salt": {
       "conditions": {
         "items": [
           {
-            "items": "archeologic_caverns:salt_block"
+            "items": "archeologic_caverns:polished_salt"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_salt_block"
+      "has_polished_salt"
     ]
   ],
   "rewards": {

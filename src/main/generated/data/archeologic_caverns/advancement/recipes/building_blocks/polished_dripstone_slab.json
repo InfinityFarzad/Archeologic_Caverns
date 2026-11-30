@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_dripstone_block": {
+    "has_polished_dripstone": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:pointed_dripstone"
+            "items": "archeologic_caverns:polished_dripstone"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_dripstone_block"
+      "has_polished_dripstone"
     ]
   ],
   "rewards": {

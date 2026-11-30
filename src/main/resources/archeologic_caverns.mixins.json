@@ -5,6 +5,7 @@
   "mixins": [
     "amber_hook.movement.AmberHookJumpPermissionMixin",
     "amber_hook.movement.GravityCancellationMixin",
+    "amber_hook.movement.PlayerEntityMovementMixin",
     "cleaver.CleaverItemDropBonusMixin",
     "cleaver.PlayerEntityCritModificationMixin"
   ],

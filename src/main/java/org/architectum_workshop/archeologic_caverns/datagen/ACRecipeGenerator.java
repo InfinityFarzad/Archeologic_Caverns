@@ -9,9 +9,11 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import org.architectum_workshop.archeologic_caverns.common.init.ACBlocks;
 import org.architectum_workshop.archeologic_caverns.common.init.ACItems;
+import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -55,6 +57,19 @@ public class ACRecipeGenerator extends FabricRecipeProvider {
                                 .pattern("##")
                                 .pattern("##")
                                 .unlockedBy(getHasName(ACBlocks.SALT_BLOCK), has(ACBlocks.SALT_BLOCK))
+                                .save(output);
+
+                        shaped(RecipeCategory.BUILDING_BLOCKS, ACBlocks.POLISHED_AVENTURINE, 4)
+                                .define('#', ACBlocks.AVENTURINE)
+                                .pattern("##")
+                                .pattern("##")
+                                .unlockedBy(getHasName(ACBlocks.AVENTURINE), has(ACBlocks.AVENTURINE))
+                                .save(output);
+                        shaped(RecipeCategory.BUILDING_BLOCKS, ACBlocks.AVENTURINE_BRICKS, 4)
+                                .define('#', ACBlocks.POLISHED_AVENTURINE)
+                                .pattern("##")
+                                .pattern("##")
+                                .unlockedBy(getHasName(ACBlocks.AVENTURINE), has(ACBlocks.AVENTURINE))
                                 .save(output);
 
                         shaped(RecipeCategory.BUILDING_BLOCKS, ACBlocks.CALCITE_BRICKS, 4)
@@ -143,44 +158,21 @@ public class ACRecipeGenerator extends FabricRecipeProvider {
                                 .save(output);
 
 
-                        // stairs
-                        stairBuilder(ACBlocks.POLISHED_DRIPSTONE_STAIRS, Ingredient.of(ACBlocks.POLISHED_DRIPSTONE)).unlockedBy(getHasName(Items.DRIPSTONE_BLOCK), has(Items.POINTED_DRIPSTONE)).save(output);
-                        stairBuilder(ACBlocks.DRIPSTONE_BRICK_STAIRS, Ingredient.of(ACBlocks.DRIPSTONE_BRICKS)).unlockedBy(getHasName(Items.DRIPSTONE_BLOCK), has(Items.POINTED_DRIPSTONE)).save(output);
-                        stairBuilder(ACBlocks.DRIPSTONE_TILE_STAIRS, Ingredient.of(ACBlocks.DRIPSTONE_TILES)).unlockedBy(getHasName(Items.DRIPSTONE_BLOCK), has(Items.POINTED_DRIPSTONE)).save(output);
+                        generateDefaultStoneBlockset(output, this, ACBlocks.AVENTURINE, ACBlocks.AVENTURINE_STAIRS, ACBlocks.AVENTURINE_SLAB, ACBlocks.AVENTURINE_WALL);
+                        generateDefaultStoneBlockset(output, this, ACBlocks.POLISHED_AVENTURINE, ACBlocks.POLISHED_AVENTURINE_STAIRS, ACBlocks.POLISHED_AVENTURINE_SLAB, ACBlocks.POLISHED_AVENTURINE_WALL);
+                        generateDefaultStoneBlockset(output, this, ACBlocks.AVENTURINE_BRICKS, ACBlocks.AVENTURINE_BRICK_STAIRS, ACBlocks.AVENTURINE_BRICK_SLAB, ACBlocks.AVENTURINE_BRICK_WALL);
 
-                        stairBuilder(ACBlocks.SALT_STAIRS, Ingredient.of(ACBlocks.SALT_BLOCK)).unlockedBy(getHasName(ACBlocks.SALT_BLOCK), has(ACBlocks.SALT_BLOCK)).save(output);
-                        stairBuilder(ACBlocks.POLISHED_SALT_STAIRS, Ingredient.of(ACBlocks.POLISHED_SALT)).unlockedBy(getHasName(ACBlocks.SALT_BLOCK), has(ACBlocks.SALT_BLOCK)).save(output);
-                        stairBuilder(ACBlocks.SALT_BRICK_STAIRS, Ingredient.of(ACBlocks.SALT_BRICKS)).unlockedBy(getHasName(ACBlocks.SALT_BLOCK), has(ACBlocks.SALT_BLOCK)).save(output);
+                        generateDefaultStoneBlockset(output, this, ACBlocks.SALT_BLOCK, ACBlocks.SALT_STAIRS, ACBlocks.SALT_SLAB, ACBlocks.SALT_WALL);
+                        generateDefaultStoneBlockset(output, this, ACBlocks.SALT_BRICKS, ACBlocks.SALT_BRICK_STAIRS, ACBlocks.SALT_BRICK_SLAB, ACBlocks.SALT_BRICK_WALL);
+                        generateDefaultStoneBlockset(output, this, ACBlocks.POLISHED_SALT, ACBlocks.POLISHED_SALT_STAIRS, ACBlocks.POLISHED_SALT_SLAB, ACBlocks.POLISHED_SALT_WALL);
 
-                        stairBuilder(ACBlocks.POLISHED_CALCITE_STAIRS, Ingredient.of(ACBlocks.POLISHED_CALCITE)).unlockedBy(getHasName(Items.CALCITE), has(Items.CALCITE)).save(output);
-                        stairBuilder(ACBlocks.CALCITE_BRICK_STAIRS, Ingredient.of(ACBlocks.CALCITE_BRICKS)).unlockedBy(getHasName(Items.CALCITE), has(Items.CALCITE)).save(output);
-                        stairBuilder(ACBlocks.CALCITE_TILE_STAIRS, Ingredient.of(ACBlocks.CALCITE_TILES)).unlockedBy(getHasName(Items.CALCITE), has(Items.CALCITE)).save(output);
+                        generateDefaultStoneBlockset(output, this, ACBlocks.POLISHED_CALCITE, ACBlocks.POLISHED_CALCITE_STAIRS, ACBlocks.POLISHED_CALCITE_SLAB, ACBlocks.POLISHED_CALCITE_WALL);
+                        generateDefaultStoneBlockset(output, this, ACBlocks.CALCITE_TILES, ACBlocks.CALCITE_TILE_STAIRS, ACBlocks.CALCITE_TILE_SLAB, ACBlocks.CALCITE_TILE_WALL);
+                        generateDefaultStoneBlockset(output, this, ACBlocks.CALCITE_BRICKS, ACBlocks.CALCITE_BRICK_STAIRS, ACBlocks.CALCITE_BRICK_SLAB, ACBlocks.CALCITE_BRICK_WALL);
 
-                        // slabs
-                        slabBuilder(RecipeCategory.BUILDING_BLOCKS, ACBlocks.POLISHED_DRIPSTONE_SLAB, Ingredient.of(ACBlocks.POLISHED_DRIPSTONE)).unlockedBy(getHasName(Items.DRIPSTONE_BLOCK), has(Items.POINTED_DRIPSTONE)).save(output);
-                        slabBuilder(RecipeCategory.BUILDING_BLOCKS, ACBlocks.DRIPSTONE_BRICK_SLAB, Ingredient.of(ACBlocks.DRIPSTONE_BRICKS)).unlockedBy(getHasName(Items.DRIPSTONE_BLOCK), has(Items.POINTED_DRIPSTONE)).save(output);
-                        slabBuilder(RecipeCategory.BUILDING_BLOCKS, ACBlocks.DRIPSTONE_TILE_SLAB, Ingredient.of(ACBlocks.DRIPSTONE_TILES)).unlockedBy(getHasName(Items.DRIPSTONE_BLOCK), has(Items.POINTED_DRIPSTONE)).save(output);
-
-                        slabBuilder(RecipeCategory.BUILDING_BLOCKS, ACBlocks.POLISHED_CALCITE_SLAB, Ingredient.of(ACBlocks.POLISHED_CALCITE)).unlockedBy(getHasName(Items.CALCITE), has(Items.CALCITE)).save(output);
-                        slabBuilder(RecipeCategory.BUILDING_BLOCKS, ACBlocks.CALCITE_BRICK_SLAB, Ingredient.of(ACBlocks.CALCITE_BRICKS)).unlockedBy(getHasName(Items.CALCITE), has(Items.CALCITE)).save(output);
-                        slabBuilder(RecipeCategory.BUILDING_BLOCKS, ACBlocks.CALCITE_TILE_SLAB, Ingredient.of(ACBlocks.CALCITE_TILES)).unlockedBy(getHasName(Items.CALCITE), has(Items.CALCITE)).save(output);
-
-                        slabBuilder(RecipeCategory.BUILDING_BLOCKS, ACBlocks.SALT_SLAB, Ingredient.of(ACBlocks.SALT_BLOCK)).unlockedBy(getHasName(ACBlocks.SALT_BLOCK), has(ACBlocks.SALT_BLOCK)).save(output);
-                        slabBuilder(RecipeCategory.BUILDING_BLOCKS, ACBlocks.POLISHED_SALT_SLAB, Ingredient.of(ACBlocks.POLISHED_SALT)).unlockedBy(getHasName(ACBlocks.SALT_BLOCK), has(ACBlocks.SALT_BLOCK)).save(output);
-                        slabBuilder(RecipeCategory.BUILDING_BLOCKS, ACBlocks.SALT_BRICK_SLAB, Ingredient.of(ACBlocks.SALT_BRICKS)).unlockedBy(getHasName(ACBlocks.SALT_BLOCK), has(ACBlocks.SALT_BLOCK)).save(output);
-
-                        // walls
-                        wallBuilder(RecipeCategory.BUILDING_BLOCKS, ACBlocks.POLISHED_DRIPSTONE_WALL, Ingredient.of(ACBlocks.POLISHED_DRIPSTONE)).unlockedBy(getHasName(Items.DRIPSTONE_BLOCK), has(Items.POINTED_DRIPSTONE)).save(output);
-                        wallBuilder(RecipeCategory.BUILDING_BLOCKS, ACBlocks.DRIPSTONE_BRICK_WALL, Ingredient.of(ACBlocks.DRIPSTONE_BRICKS)).unlockedBy(getHasName(Items.DRIPSTONE_BLOCK), has(Items.POINTED_DRIPSTONE)).save(output);
-                        wallBuilder(RecipeCategory.BUILDING_BLOCKS, ACBlocks.DRIPSTONE_TILE_WALL, Ingredient.of(ACBlocks.DRIPSTONE_TILES)).unlockedBy(getHasName(Items.DRIPSTONE_BLOCK), has(Items.POINTED_DRIPSTONE)).save(output);
-
-                        wallBuilder(RecipeCategory.BUILDING_BLOCKS, ACBlocks.POLISHED_CALCITE_WALL, Ingredient.of(ACBlocks.POLISHED_CALCITE)).unlockedBy(getHasName(Blocks.CALCITE), has(Blocks.CALCITE)).save(output);
-                        wallBuilder(RecipeCategory.BUILDING_BLOCKS, ACBlocks.CALCITE_BRICK_WALL, Ingredient.of(ACBlocks.CALCITE_BRICKS)).unlockedBy(getHasName(Blocks.CALCITE), has(Blocks.CALCITE)).save(output);
-                        wallBuilder(RecipeCategory.BUILDING_BLOCKS, ACBlocks.CALCITE_TILE_WALL, Ingredient.of(ACBlocks.CALCITE_TILES)).unlockedBy(getHasName(Blocks.CALCITE), has(Blocks.CALCITE)).save(output);
-
-                        wallBuilder(RecipeCategory.BUILDING_BLOCKS, ACBlocks.SALT_WALL, Ingredient.of(ACBlocks.SALT_BLOCK)).unlockedBy(getHasName(ACBlocks.SALT_BLOCK), has(ACBlocks.SALT_BLOCK)).save(output);
-                        wallBuilder(RecipeCategory.BUILDING_BLOCKS, ACBlocks.POLISHED_SALT_WALL, Ingredient.of(ACBlocks.POLISHED_SALT)).unlockedBy(getHasName(ACBlocks.SALT_BLOCK), has(ACBlocks.SALT_BLOCK)).save(output);
-                        wallBuilder(RecipeCategory.BUILDING_BLOCKS, ACBlocks.SALT_BRICK_WALL, Ingredient.of(ACBlocks.SALT_BRICKS)).unlockedBy(getHasName(ACBlocks.SALT_BLOCK), has(ACBlocks.SALT_BLOCK)).save(output);
+                        generateDefaultStoneBlockset(output, this, ACBlocks.DRIPSTONE_BRICKS, ACBlocks.DRIPSTONE_BRICK_STAIRS, ACBlocks.DRIPSTONE_BRICK_SLAB, ACBlocks.DRIPSTONE_BRICK_WALL);
+                        generateDefaultStoneBlockset(output, this, ACBlocks.POLISHED_DRIPSTONE, ACBlocks.POLISHED_DRIPSTONE_STAIRS, ACBlocks.POLISHED_DRIPSTONE_SLAB, ACBlocks.POLISHED_DRIPSTONE_WALL);
+                        generateDefaultStoneBlockset(output, this, ACBlocks.DRIPSTONE_TILES, ACBlocks.DRIPSTONE_TILE_STAIRS, ACBlocks.DRIPSTONE_TILE_SLAB, ACBlocks.DRIPSTONE_TILE_WALL);
 
                         createStonecutterRecipe(ACBlocks.SALT_BLOCK,
                                 ACBlocks.SALT_STAIRS,
@@ -194,6 +186,7 @@ public class ACRecipeGenerator extends FabricRecipeProvider {
                                 ACBlocks.SALT_BRICK_STAIRS,
                                 ACBlocks.SALT_BRICK_WALL
                         );
+
                         createDoubleStonecutterRecipe(ACBlocks.SALT_BLOCK, ACBlocks.SALT_SLAB);
                         createDoubleStonecutterRecipe(ACBlocks.POLISHED_SALT, ACBlocks.POLISHED_SALT_SLAB);
                         createDoubleStonecutterRecipe(ACBlocks.SALT_BRICKS, ACBlocks.SALT_BRICK_SLAB);
@@ -231,9 +224,14 @@ public class ACRecipeGenerator extends FabricRecipeProvider {
      }
 
 
+    private void generateDefaultStoneBlockset(RecipeOutput output, RecipeProvider provider, Block base, Block stairs, Block slab, Block wall) {
+        provider.wallBuilder(RecipeCategory.BUILDING_BLOCKS, wall, Ingredient.of(base)).unlockedBy(RecipeProvider.getHasName(base), provider.has(base)).save(output);
+        provider.stairBuilder(stairs, Ingredient.of(base)).unlockedBy(RecipeProvider.getHasName(base), provider.has(base)).save(output);
+        provider.slab(RecipeCategory.BUILDING_BLOCKS, slab, base);
+    }
 
     @Override
-    public String getName() {
+    public @NonNull String getName() {
         return "ArcheologicCavernsRecipeGenerator";
     }
 }

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_calcite": {
+    "has_calcite_tiles": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:calcite"
+            "items": "archeologic_caverns:calcite_tiles"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_calcite"
+      "has_calcite_tiles"
     ]
   ],
   "rewards": {

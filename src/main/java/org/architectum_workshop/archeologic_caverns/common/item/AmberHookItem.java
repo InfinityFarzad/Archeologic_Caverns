@@ -57,7 +57,7 @@ public class AmberHookItem extends Item implements ArtifactTooltipImpl {
         return 72000;
     }
 
-    @Override
+/*    @Override
     public void inventoryTick(ItemStack itemStack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot) {
         if (owner instanceof ServerPlayer player) {
             if (AmberHookUtil.isUsingAmberHook(player)) {
@@ -82,5 +82,5 @@ public class AmberHookItem extends Item implements ArtifactTooltipImpl {
         }
 
         super.inventoryTick(itemStack, level, owner, slot);
-    }
+    }*/
 }

@@ -117,8 +117,6 @@ public interface ACCreativeTabs {
                 output.accept(ACBlocks.AVENTURINE_BRICK_WALL);
 
 
-
-
                 output.accept(ACBlocks.SALT_BLOCK);
                 output.accept(ACBlocks.SALT_STAIRS);
                 output.accept(ACBlocks.SALT_SLAB);
