@@ -1,5 +1,6 @@
 package org.architectum_workshop.archeologic_caverns.common.entity;
 
+import net.fabricmc.loader.impl.lib.sat4j.core.Vec;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -16,12 +17,18 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
+import org.architectum_workshop.archeologic_caverns.common.init.ACDamageTypes;
 import org.architectum_workshop.archeologic_caverns.common.init.ACEntities;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class AxeShardEntity extends AbstractArrow {
 
     private int timeLeft = 60;
     private Entity target = null;
+    private ArrayList<Vec3> woah = new ArrayList<>();
+
 
     public AxeShardEntity(EntityType<AxeShardEntity> axeShardEntityEntityType, Level level) {
         super(axeShardEntityEntityType, level);
@@ -32,6 +39,11 @@ public class AxeShardEntity extends AbstractArrow {
         this.setXRot(owner.getXRot());
         this.setYRot(owner.getYRot());
         this.setOwner(owner);
+    }
+
+    @Override
+    public boolean shouldRender(double camX, double camY, double camZ) {
+        return true;
     }
 
     @Override
@@ -52,7 +64,8 @@ public class AxeShardEntity extends AbstractArrow {
         this.level().playSound(null, pos.x, pos.y, pos.z, SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.BLOCKS);
         if (target!=null && owner!=null) {
             if (level() instanceof ServerLevel level) {
-                target.hurtServer(level, this.owner.getEntity(level, Entity.class).damageSources().generic(), 0.5f);
+                Entity entity = this.getOwner();
+                target.hurtServer(level, entity.damageSources().source(ACDamageTypes.AXE_SHARD, entity), 0.5f);
             }
         }
 
@@ -84,7 +97,18 @@ public class AxeShardEntity extends AbstractArrow {
             }
 
         }
+        updateTrail();
+    }
 
+    public ArrayList<Vec3> getPoints() {
+        return woah;
+    }
+
+    private void updateTrail() {
+        woah.add(this.getPosition(1.0f));
+        if (woah.size() > 5) {
+            woah.removeFirst();
+        }
     }
 
     @Override

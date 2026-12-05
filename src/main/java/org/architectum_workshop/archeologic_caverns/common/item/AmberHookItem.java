@@ -22,6 +22,9 @@ import org.architectum_workshop.archeologic_caverns.common.util.datatype.ClimbPo
 import org.jspecify.annotations.Nullable;
 
 public class AmberHookItem extends Item implements ArtifactTooltipImpl {
+
+    public static final double MAX_HAND_DISTANCE = 2.0f;
+
     public AmberHookItem(Properties properties) {
         super(properties);
     }
@@ -40,7 +43,7 @@ public class AmberHookItem extends Item implements ArtifactTooltipImpl {
 
             double distance = player.position().distanceTo(pos.hangPos());
             double f = distance / 3f;
-            player.setDeltaMovement(to.scale(f));
+            //player.setDeltaMovement(to.scale(f));
             return InteractionResult.CONSUME;
         }
 

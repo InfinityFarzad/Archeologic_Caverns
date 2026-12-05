@@ -3,7 +3,7 @@
   "package": "org.architectum_workshop.archeologic_caverns.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "amber_hook.movement.AmberHookJumpPermissionMixin",
+    "amber_hook.movement.AmberHookJumpPermissionMixinLa",
     "amber_hook.movement.GravityCancellationMixin",
     "amber_hook.movement.PlayerEntityMovementMixin",
     "cleaver.CleaverItemDropBonusMixin",
@@ -16,6 +16,7 @@
     "requireAnnotations": true
   },
   "client": [
+    "amber_hook.movement.client.AmberHookMovementInjectionMixin",
     "cleaver.client.CleaverComboOverlayMixin"
   ]
 }

@@ -16,7 +16,7 @@ public class GravityCancellationMixin {
         LivingEntity livingEntity = (LivingEntity) (Object)this;
         if (livingEntity instanceof Player player) {
             if (AmberHookUtil.isUsingAmberHook(player)) {
-                cir.setReturnValue(0.0);
+                cir.setReturnValue(1.0);
             }
         }
     }

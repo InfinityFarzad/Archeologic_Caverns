@@ -34,6 +34,8 @@ import java.util.List;
 
 public class AmethystGreataxeItem extends AxeItem implements ArtifactTooltipImpl, CustomEffectsItem, CustomAttackItem {
 
+    public static final float MAX_AMETHYST_AXE_CHARGE = 40;
+
     public AmethystGreataxeItem(Properties properties, float attackDamage, float attackSpeed) {
         super(new ToolMaterial(BlockTags.INCORRECT_FOR_COPPER_TOOL, 520, 1561, 0.0f, 15, ACTags.Items.AMETHYST_TOOL_REPAIRABLE), attackDamage, attackSpeed, properties.component(ACComponents.GREATAXE_SHATTERED, 0.f).component(ACComponents.GREATAXE_CHARGE, false));
     }
@@ -111,8 +113,8 @@ public class AmethystGreataxeItem extends AxeItem implements ArtifactTooltipImpl
         super.inventoryTick(itemStack, level, owner, slot);
         float i = getCharge(itemStack);
 
-        if (i != 40.f && itemStack.getOrDefault(ACComponents.GREATAXE_CHARGE, false)) {
-            itemStack.set(ACComponents.GREATAXE_SHATTERED, Math.clamp(i + 8, 0, 40));
+        if (i != MAX_AMETHYST_AXE_CHARGE && itemStack.getOrDefault(ACComponents.GREATAXE_CHARGE, false)) {
+            itemStack.set(ACComponents.GREATAXE_SHATTERED, Math.clamp(i + 8, 0, MAX_AMETHYST_AXE_CHARGE));
             level.playSound(null, owner.getX(), owner.getY(), owner.getZ(), SoundEvents.AMETHYST_BLOCK_PLACE, SoundSource.PLAYERS);
             Vec3 g = AmethystGreataxeItem.getParticleDir(owner);
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.AMETHYST_BLOCK.defaultBlockState()), owner.getX(), owner.getY(), owner.getZ(), 2, g.x * 8, 2.5, g.z * 8, 1);

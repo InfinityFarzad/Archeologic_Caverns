@@ -15,7 +15,7 @@ public interface ACEntities {
     EntityType<AxeShardEntity> AXE_SHARD = register(
             "axe_shard",
             EntityType.Builder.<AxeShardEntity>of(AxeShardEntity::new, MobCategory.MISC)
-                    .sized(0.75f, 0.75f)
+                    .sized(0.75f, 0.75f).noSummon()
     );
 
     static  <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
