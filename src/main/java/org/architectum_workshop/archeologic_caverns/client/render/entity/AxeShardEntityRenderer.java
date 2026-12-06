@@ -19,6 +19,7 @@ import net.minecraft.world.phys.Vec3;
 import org.architectum_workshop.archeologic_caverns.client.render.renderstate.entity.AxeShardRenderState;
 import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
 import org.architectum_workshop.archeologic_caverns.common.entity.AxeShardEntity;
+import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 
 
@@ -31,28 +32,32 @@ public class AxeShardEntityRenderer extends EntityRenderer<AxeShardEntity, AxeSh
         this.itemModelResolver = context.getItemModelResolver();
     }
 
+
+    private void vertex(double x, double y, double z, VertexConsumer vertexConsumer, Matrix4f mat4, AxeShardRenderState state) {
+        vertexConsumer.addVertex(mat4, (float)x, (float) y, (float) z).setColor(0xFFFFFFFF).setOverlay(OverlayTexture.NO_OVERLAY).setNormal(0, 1, 0).setUv(16, 16).setLight(state.lightCoords);
+    }
+
     @Override
     public void submit(AxeShardRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
-        submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.debugFilledBox(), (pse, vertexConsumer) -> {
 
-            Minecraft mc = Minecraft.getInstance();
 
-            Vec3 entityPos = new Vec3(state.x, state.y, state.z).subtract(mc.player.position());
-            vertex(entityPos.add(-0.5, 0, 0), vertexConsumer, state);
-            vertex(entityPos.add(0.5,0.,0.), vertexConsumer, state);
-            /*vertex(a.add(4.,0.,0.), vertexConsumer, state);
-            vertex(a, vertexConsumer, state);*/
+        submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.debugFilledBox(), (pose, vertexConsumer) -> {
+            Vec3 entityPos = new Vec3(state.x, state.y, state.z);
+            Vec3 cameraPos = camera.pos;
+            Matrix4f mat4 = pose.pose().rotate(new Quaternionf(0, -camera.orientation.y, 0, camera.orientation.w)).translate(cameraPos.scale(-1).toVector3f());
+
             for (int i = 0; i < state.points.size(); i++) {
-                Vec3 a = state.points.get(i).subtract(mc.player.position());
-                //Vec3 b = state.points.get(i++).subtract(mc.player.position());
+                Vec3 a = state.points.get(i);
+                Vec3 b = state.points.get(Math.min(state.points.size() - 1, i+1));
 
-                vertex(a.add(0.5 ,0.,0.), vertexConsumer, state);
-                vertex(a.add(-0.5,0.,0.), vertexConsumer, state);
 
+                vertex(a.x - 0.5, a.y, a.z + 0.5, vertexConsumer, mat4, state);
+                vertex(a.x + 0.5, a.y, a.z + 0.5, vertexConsumer, mat4, state);
+                vertex(b.x + 0.5, b.y, b.z - 0.5, vertexConsumer, mat4, state);
+                vertex(b.x - 0.5, b.y, b.z - 0.5, vertexConsumer, mat4, state);
             }
 
         });
-
         poseStack.pushPose();
         Quaternionf rot = new Quaternionf();
         poseStack.mulPose(rot.rotateY((float) Math.toRadians(state.YRot - 90.0F)).rotateZ((float) Math.toDegrees(state.XRot)));
@@ -62,9 +67,7 @@ public class AxeShardEntityRenderer extends EntityRenderer<AxeShardEntity, AxeSh
 
     }
 
-    private void vertex(Vec3 pos, VertexConsumer vertexConsumer, AxeShardRenderState state) {
-        vertexConsumer.addVertex((float) pos.x, (float) pos.y, (float) pos.z).setColor(0xFFFFFFFF).setOverlay(OverlayTexture.NO_OVERLAY).setNormal(0, 1, 0).setUv(16, 16).setLight(state.lightCoords);
-    }
+
 
     @Override
     public AxeShardRenderState createRenderState() {
