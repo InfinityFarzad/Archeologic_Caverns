@@ -96,7 +96,7 @@ public class AmethystGreataxeItem extends AxeItem implements ArtifactTooltipImpl
             player.swing(hand);
 
             if (level instanceof ServerLevel serverLevel) {
-                for (int i = 0; i < 3; i++) {
+                for (int i = 0; i < 1; i++) {
                     AbstractArrow.spawnProjectileFromRotation(AxeShardEntity::new, serverLevel, stack.copy(), player, 0, 4, 2);
                 }
             }

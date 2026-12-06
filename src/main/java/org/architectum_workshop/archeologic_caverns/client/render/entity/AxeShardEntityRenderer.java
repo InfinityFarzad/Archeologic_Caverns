@@ -44,7 +44,7 @@ public class AxeShardEntityRenderer extends EntityRenderer<AxeShardEntity, AxeSh
         submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.debugFilledBox(), (pose, vertexConsumer) -> {
             Vec3 entityPos = new Vec3(state.x, state.y, state.z);
             Vec3 cameraPos = camera.pos;
-            Matrix4f mat4 = pose.pose().rotate(new Quaternionf(0, -camera.orientation.y, 0, camera.orientation.w)).translate(cameraPos.scale(-1).toVector3f());
+            Matrix4f mat4 = pose.pose().translate(cameraPos.scale(-1).toVector3f());
 
             for (int i = 0; i < state.points.size(); i++) {
                 Vec3 a = state.points.get(i);

@@ -104,7 +104,7 @@ public class AxeShardEntity extends AbstractArrow {
 
     private void updateTrail() {
         woah.add(this.getPosition(1.0f));
-        if (woah.size() > 5) {
+        if (woah.size() > 15) {
             woah.removeFirst();
         }
     }
