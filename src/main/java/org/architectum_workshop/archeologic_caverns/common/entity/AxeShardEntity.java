@@ -1,6 +1,5 @@
 package org.architectum_workshop.archeologic_caverns.common.entity;
 
-import net.fabricmc.loader.impl.lib.sat4j.core.Vec;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -21,7 +20,6 @@ import org.architectum_workshop.archeologic_caverns.common.init.ACDamageTypes;
 import org.architectum_workshop.archeologic_caverns.common.init.ACEntities;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class AxeShardEntity extends AbstractArrow {
 

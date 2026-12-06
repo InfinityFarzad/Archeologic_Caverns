@@ -1,21 +1,14 @@
 package org.architectum_workshop.archeologic_caverns.common.util;
 
-import net.minecraft.client.player.ClientInput;
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.architectum_workshop.archeologic_caverns.common.init.ACAttachments;
 import org.architectum_workshop.archeologic_caverns.common.init.ACItems;
-import org.architectum_workshop.archeologic_caverns.common.item.AmberHookItem;
 import org.architectum_workshop.archeologic_caverns.common.util.datatype.ClimbPos;
 
 public class AmberHookUtil {
@@ -37,22 +30,29 @@ public class AmberHookUtil {
     }
 
     public static void handleMovement(Player player, Input input) {
+        ClimbPos climbPos;
         Vec3 playerPos = player.position();
         Vec3 playerVel = player.getDeltaMovement();
+        Vec3 playerLook = player.getViewVector(1.0f);
+        Vec3 finalVel;
         double maxDistance = 0.05;
-
         double gravity = player.getGravity();
-        ClimbPos climbPos;
+        int w = input.forward() ? 1 : 0;
 
         if (isUsingAmberHook(player)) {
             climbPos = getCurrentHookPos(player, player.getUsedItemHand());
-            double distance = climbPos.hangPos().distanceTo(playerPos);
-            float pull = (float) (Math.clamp(distance / maxDistance, -1, 1));
-            Vec3 vel = playerVel.add(distance >= maxDistance ? playerVel.multiply(-1, -1, -1) : Vec3.ZERO);
-            if (player.level() instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
-                serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(serverPlayer.getId(), vel));
+            double distance = playerPos.distanceTo(climbPos.hangPos());
+            double disProgress = 1-distance/maxDistance;
+
+            if (playerPos.add(playerLook).distanceTo(climbPos.hangPos()) > maxDistance) {
+                finalVel = Vec3.ZERO.add(0, gravity * disProgress, 0);
+            } else {
+                finalVel = playerLook.scale(w).scale(disProgress);
             }
-            System.out.printf("\n distance : %s |  pull : %2s", distance, pull);
+            finalVel = Vec3.ZERO;
+            if (player.level() instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
+                serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(serverPlayer.getId(), finalVel));
+            }
         }
 
     }

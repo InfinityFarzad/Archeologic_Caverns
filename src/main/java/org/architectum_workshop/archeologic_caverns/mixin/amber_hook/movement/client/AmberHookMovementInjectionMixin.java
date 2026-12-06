@@ -1,5 +1,6 @@
 package org.architectum_workshop.archeologic_caverns.mixin.amber_hook.movement.client;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.ClientInput;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.player.Input;
@@ -22,6 +23,7 @@ public abstract class AmberHookMovementInjectionMixin {
 
     @Inject(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/ClientInput;tick()V"))
     private void archeologic_caverns$modifyMovement(CallbackInfo ci) {
+        AmberHookUtil.handleMovement(Minecraft.getInstance().player, getLastSentInput());
     }
 
 }

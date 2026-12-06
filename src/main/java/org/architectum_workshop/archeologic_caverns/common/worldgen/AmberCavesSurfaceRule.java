@@ -4,7 +4,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.SurfaceRules;
 import org.architectum_workshop.archeologic_caverns.common.init.ACBiomes;
 import org.architectum_workshop.archeologic_caverns.common.init.ACBlocks;
-import terrablender.api.SurfaceRuleManager;
 
 public class AmberCavesSurfaceRule {
     private static final SurfaceRules.RuleSource AVANTURINE = makeStateRule(ACBlocks.AVENTURINE);

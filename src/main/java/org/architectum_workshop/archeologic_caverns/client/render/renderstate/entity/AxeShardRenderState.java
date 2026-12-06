@@ -5,7 +5,6 @@ import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class AxeShardRenderState extends EntityRenderState {
     public final ItemStackRenderState item = new ItemStackRenderState();

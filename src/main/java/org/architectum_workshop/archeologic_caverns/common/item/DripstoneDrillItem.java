@@ -1,6 +1,5 @@
 package org.architectum_workshop.archeologic_caverns.common.item;
 
-import net.akws.chiseled_lib.client.camera.screenshake.ScreenShakeHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;

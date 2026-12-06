@@ -3,7 +3,6 @@ package org.architectum_workshop.archeologic_caverns.common.init;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
