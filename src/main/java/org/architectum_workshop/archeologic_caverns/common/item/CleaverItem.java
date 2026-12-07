@@ -62,7 +62,7 @@ public class CleaverItem extends AxeItem implements CustomAttackItem, CustomEffe
     }
 
     @Override
-    public ParticleOptions critParticles(ItemStack stack) {
+    public ParticleOptions critParticles(Player attacker, ItemStack stack) {
         return ACParticles.BLEEDING_PARTICLE;
     }
 
