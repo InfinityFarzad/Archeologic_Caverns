@@ -78,6 +78,12 @@ public class ArcheologicCaverns implements ModInitializer {
                 ACPlacedFeatures.AMBER_CAVE_DEEPSLATE_BLOB
         );
 
+        BiomeModifications.addFeature(
+                BiomeSelectors.foundInOverworld().and(BiomeSelectors.includeByKey(ACBiomes.AMBER_CAVES)),
+                GenerationStep.Decoration.RAW_GENERATION,
+                ACPlacedFeatures.AMBER_CAVE_SEEPING_AVENTURINE_BLOB
+        );
+
         ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(id("item_worth"), new ItemWorthReloadListener());
         DefaultItemComponentEvents.MODIFY.register((context) -> context.modify(ACItems.CLEAVER, i -> i.set(DataComponents.WEAPON, new Weapon(2, 1.8f))));
         FabricLoader.getInstance().getModContainer(MOD_ID).ifPresent(modContainer -> ResourceLoader.registerBuiltinPack(id("copper_reforged"), modContainer, Component.literal("Copper Reforged"), PackActivationType.DEFAULT_ENABLED));
