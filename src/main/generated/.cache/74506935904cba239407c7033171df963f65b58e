@@ -1,0 +1,8 @@
+// 26.1	-999999999-01-01T00:00:00	Archeologic Caverns/Tags for minecraft:block
+f0b0e246b9546b0fab51083062ee694428efdb50 data/archeologic_caverns/tags/block/salt_replaceable.json
+926e88f9696446bc390a74c7c5aa9a38d53b1724 data/c/tags/block/stones.json
+d0cf95d8f599a17e0f4172a31b0e0f9847632d76 data/minecraft/tags/block/lanterns.json
+7481aa275c603a5b07a75e78019301bbba310f03 data/minecraft/tags/block/mineable/pickaxe.json
+5c8678c3339c56fbd67190afc90a05569e54658a data/minecraft/tags/block/slabs.json
+e066ef7762268986e63ebad01b2b60b0c395ae4e data/minecraft/tags/block/stairs.json
+41d0554c2268aa0c147f7ddc0301d83a46a1720a data/minecraft/tags/block/walls.json
