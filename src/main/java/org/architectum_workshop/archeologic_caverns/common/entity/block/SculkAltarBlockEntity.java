@@ -1,49 +1,67 @@
 package org.architectum_workshop.archeologic_caverns.common.entity.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.TagValueOutput;
+import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
 import org.architectum_workshop.archeologic_caverns.common.init.ACBlockEntities;
+
+import java.util.ArrayList;
 
 public class SculkAltarBlockEntity extends BlockEntity {
 
-    private double worth = 0;
-    private ItemStack stack = ItemStack.EMPTY;
-
+    private final NonNullList<ItemStack> items = NonNullList.createWithCapacity(5);
+    private int progress = 0;
+    private boolean creating = false;
 
     public SculkAltarBlockEntity(BlockPos worldPosition, BlockState blockState) {
         super(ACBlockEntities.SCULK_ALTAR_BLOCK_ENTITY, worldPosition, blockState);
     }
 
-    public void updateSacrifice() {
-        BlockPos pos =  getBlockPos();
-        if (this.worth >= 5) {
-            this.setWorth(0);
-            this.getLevel().playSound(null, pos,SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.BLOCKS);
+    public void tickRitual(Level level, BlockState state, BlockPos pos) {
+
+        if (progress > 0) {
+            progress--;
+            creating = true;
+        } else {
+            creating = false;
         }
+
+
     }
 
-    public double getWorth() {
-        return worth;
+    public void addItem() {}
+
+    public void takeItem() {}
+
+    public void removeItem(ItemStack itemStack) {
+        items.remove(itemStack);
     }
 
-    public void setWorth(double worth) {
-        this.worth = worth;
-        updateSacrifice();
+    public void removeItem(int index) {
+        items.remove(index);
     }
 
-    public void addToWorth(double addon) {
-        setWorth(getWorth() + addon);
+    public ItemStack getItem(int index) {
+        return items.get(index);
     }
 
-    public ItemStack getStack() {
-        return stack;
-    }
-
-    public void setStack(ItemStack stack) {
-        this.stack = stack;
+    public CompoundTag getUpdateTag(final HolderLookup.Provider registries) {
+        try (ProblemReporter.ScopedCollector reporter = new ProblemReporter.ScopedCollector(this.problemPath(), ArcheologicCaverns.LOGGER)) {
+            TagValueOutput output = TagValueOutput.createWithContext(reporter, registries);
+            ContainerHelper.saveAllItems(output, this.items, true);
+            return output.buildResult();
+        }
     }
 }

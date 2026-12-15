@@ -3,8 +3,8 @@
 	"credit": "Made with Blockbench",
 	"texture_size": [128, 128],
 	"textures": {
-		"0": "singer_altar2",
-		"particle": "singer_altar2"
+		"0": "archeologic_caverns:block/altar",
+		"particle": "archeologic_caverns:block/altar"
 	},
 	"elements": [
 		{
@@ -127,6 +127,7 @@
 			"name": "Emissive",
 			"from": [0, 9, 13.95],
 			"to": [16, 25, 13.95],
+			"light_emission": 15,
 			"rotation": {"angle": 0, "axis": "y", "origin": [7, 9, 11.95]},
 			"faces": {
 				"north": {"uv": [9.25, 0, 11.25, 2], "texture": "#0"},

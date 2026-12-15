@@ -42,6 +42,8 @@ public interface ACBlocks {
     Block DRIPSTONE_TILE_SLAB = createSlabBlock("dripstone_tile_slab", DRIPSTONE_TILES);
     Block DRIPSTONE_TILE_WALL = register("dripstone_tile_wall", WallBlock::new, BlockBehaviour.Properties.ofFullCopy(DRIPSTONE_TILES), true);
 
+    Block SEEPING_AVENTURINE = register("seeping_aventurine", Block::new, BlockBehaviour.Properties.ofFullCopy(DEEPSLATE));
+
     Block AVENTURINE = register("aventurine", Block::new, BlockBehaviour.Properties.ofFullCopy(DEEPSLATE));
     Block AVENTURINE_STAIRS = createStairsBlock("aventurine_stairs", AVENTURINE);
     Block AVENTURINE_SLAB = createSlabBlock("aventurine_slab", AVENTURINE);

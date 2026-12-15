@@ -13,7 +13,7 @@ import org.architectum_workshop.archeologic_caverns.common.entity.block.SculkAlt
 public interface ACBlockEntities {
 
     BlockEntityType<SculkAltarBlockEntity> SCULK_ALTAR_BLOCK_ENTITY = register(
-            "sculk_altar", SculkAltarBlockEntity::new
+            "sculk_altar", SculkAltarBlockEntity::new, ACBlocks.ALTAR
     );
 
     static <T extends BlockEntity> BlockEntityType<T> register(String name, FabricBlockEntityTypeBuilder.Factory<? extends T> entityFactory, Block... blocks) {

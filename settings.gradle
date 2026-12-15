@@ -11,4 +11,3 @@ pluginManagement {
 
 // Should match your modid
 rootProject.name = 'archeologic_caverns'
-includeBuild("../ChiseledLib")
