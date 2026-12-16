@@ -9,6 +9,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -18,6 +19,7 @@ import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
 import org.architectum_workshop.archeologic_caverns.common.init.ACBlockEntities;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class SculkAltarBlockEntity extends BlockEntity {
 
@@ -35,15 +37,38 @@ public class SculkAltarBlockEntity extends BlockEntity {
             progress--;
             creating = true;
         } else {
-            creating = false;
+            if (creating) {
+                creating = false;
+                items.clear();
+            }
         }
 
 
     }
 
-    public void addItem() {}
+    public boolean isCrafting() {
+        return creating;
+    }
 
-    public void takeItem() {}
+    public boolean canAcceptItem() {
+        var list = new ArrayList<>(List.of());
+        list.addAll(items);
+
+
+        return list.size() <= 8;
+    }
+
+    public void addItem(ItemStack stack) {
+         items.addLast(stack);
+    }
+
+    public void triggerRitual() {
+        this.progress = 80;
+    }
+
+    public void takeItem(Player player, ItemStack stack) {
+        addItem(stack.copyAndClear());
+    }
 
     public void removeItem(ItemStack itemStack) {
         items.remove(itemStack);
