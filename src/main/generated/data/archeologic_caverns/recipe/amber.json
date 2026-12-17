@@ -2,12 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": "archeologic_caverns:amber_block"
+    "#": "archeologic_caverns:amber_glass"
   },
   "pattern": [
     "#"
   ],
   "result": {
+    "count": 4,
     "id": "archeologic_caverns:amber"
   }
 }

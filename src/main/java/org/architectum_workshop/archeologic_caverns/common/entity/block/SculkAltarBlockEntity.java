@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ProblemReporter;
@@ -17,8 +17,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.TagValueOutput;
 import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
 import org.architectum_workshop.archeologic_caverns.common.init.ACBlockEntities;
+import org.architectum_workshop.archeologic_caverns.common.init.ACItems;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class SculkAltarBlockEntity extends BlockEntity {
@@ -63,7 +65,10 @@ public class SculkAltarBlockEntity extends BlockEntity {
     }
 
     public void triggerRitual() {
-        this.progress = 80;
+        if (isValidRitual() && !isCrafting()) {
+            this.progress = 80;
+            level.playSound(null, this.getBlockPos(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 0, 0);
+        }
     }
 
     public void takeItem(Player player, ItemStack stack) {
@@ -76,6 +81,21 @@ public class SculkAltarBlockEntity extends BlockEntity {
 
     public void removeItem(int index) {
         items.remove(index);
+    }
+
+    private boolean isValidRitual() {
+        HashMap<Identifier, List<ItemStack>> list = new HashMap<>();
+        list.put(ArcheologicCaverns.id("gay"), List.of(new ItemStack(ACItems.AMBER), new ItemStack(ACItems.ITEM_OF_TRUE_GAYNESS)));
+        for (int i = 0; i < list.size(); i++) {
+            Identifier key = list.keySet().stream().toList().get(i);
+            List<ItemStack> value = list.get(key);
+            System.out.println(value);
+            System.out.println(items);
+            if (items.stream().allMatch((iten) -> iten.getItem().equals((value.get(items.indexOf(iten)).getItem())))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public ItemStack getItem(int index) {

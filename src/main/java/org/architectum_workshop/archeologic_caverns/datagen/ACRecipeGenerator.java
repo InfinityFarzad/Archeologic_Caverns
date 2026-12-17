@@ -91,16 +91,22 @@ public class ACRecipeGenerator extends FabricRecipeProvider {
                                 .unlockedBy(getHasName(Items.CALCITE), has(Items.CALCITE))
                                 .save(output);
 
-                        shaped(RecipeCategory.BUILDING_BLOCKS, ACBlocks.AMBER_BLOCK, 1)
+                        shaped(RecipeCategory.BUILDING_BLOCKS, ACBlocks.AMBER_GLASS, 1)
                                 .define('#', ACItems.AMBER)
                                 .pattern("##")
                                 .pattern("##")
                                 .unlockedBy(getHasName(ACItems.AMBER), has(ACItems.AMBER))
                                 .save(output);
-                        shaped(RecipeCategory.MISC, ACItems.AMBER, 1)
-                                .define('#', ACBlocks.AMBER_BLOCK)
+                        shaped(RecipeCategory.MISC, ACItems.AMBER, 4)
+                                .define('#', ACBlocks.AMBER_GLASS)
                                 .pattern("#")
-                                .unlockedBy(getHasName(ACBlocks.AMBER_BLOCK), has(ACBlocks.AMBER_BLOCK))
+                                .unlockedBy(getHasName(ACBlocks.AMBER_GLASS), has(ACBlocks.AMBER_GLASS))
+                                .save(output);
+                        shaped(RecipeCategory.BUILDING_BLOCKS, ACBlocks.AMBER_BLOCK, 1)
+                                .define('#', ACBlocks.AMBER_GLASS)
+                                .pattern("##")
+                                .pattern("##")
+                                .unlockedBy(getHasName(ACItems.AMBER), has(ACItems.AMBER))
                                 .save(output);
 
                         shaped(RecipeCategory.BUILDING_BLOCKS, ACBlocks.CALCITE_PILLAR, 2)

@@ -64,7 +64,7 @@ public class SculkAltarBlock extends BaseEntityBlock {
             entity.triggerRitual();
             itemStack.hurtWithoutBreaking(1, player);
         } else {
-            if (entity.canAcceptItem()) {
+            if (entity.canAcceptItem() && !itemStack.isEmpty()) {
                 entity.takeItem(player, itemStack);
             }
 

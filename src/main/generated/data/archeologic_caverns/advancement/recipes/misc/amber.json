@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_amber_block": {
+    "has_amber_glass": {
       "conditions": {
         "items": [
           {
-            "items": "archeologic_caverns:amber_block"
+            "items": "archeologic_caverns:amber_glass"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_amber_block"
+      "has_amber_glass"
     ]
   ],
   "rewards": {

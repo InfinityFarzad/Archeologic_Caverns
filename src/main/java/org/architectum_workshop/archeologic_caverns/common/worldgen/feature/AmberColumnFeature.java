@@ -23,13 +23,14 @@ import org.architectum_workshop.archeologic_caverns.common.worldgen.feature.conf
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
+import java.util.function.Function;
 
 // none of this code is mine, it was taken from Minecraft's code base and modified, shame me all you want, I just couldn't figure it out, I will replace it later on
 
 
-public class LargeColumnFeature extends Feature<LargeColumnFeatureConfig> {
+public class AmberColumnFeature extends Feature<LargeColumnFeatureConfig> {
 
-    public LargeColumnFeature(Codec<LargeColumnFeatureConfig> codec) {
+    public AmberColumnFeature(Codec<LargeColumnFeatureConfig> codec) {
         super(codec);
     }
 
@@ -42,7 +43,7 @@ public class LargeColumnFeature extends Feature<LargeColumnFeatureConfig> {
         if (!isEmptyOrWater(level, origin)) {
             return false;
         }
-        Optional<Column> column = Column.scan(level, origin, config.floorToCeilingSearchRange, DripstoneUtils::isEmptyOrWater, LargeColumnFeature::isDripstoneBaseOrLava);
+        Optional<Column> column = Column.scan(level, origin, config.floorToCeilingSearchRange, DripstoneUtils::isEmptyOrWater, AmberColumnFeature::isDripstoneBaseOrLava);
         if (column.isEmpty() || !(column.get() instanceof Column.Range columnRange)) {
             return false;
         }
@@ -124,12 +125,18 @@ public class LargeColumnFeature extends Feature<LargeColumnFeatureConfig> {
                     BlockPos.MutableBlockPos pos = this.root.offset(dx, 0, dz).mutable();
                     boolean hasBeenOutOfStone = false;
                     int maxY = this.pointingUp ? level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, pos.getX(), pos.getZ()) : Integer.MAX_VALUE;
+                    BlockPos windAdjustedPos = wind.offset(pos);
+                    BlockPos lastPos = null;
                     for (int i = 0; i < height && pos.getY() < maxY; ++i) {
-                        BlockPos windAdjustedPos = wind.offset(pos);
+
                         if (isEmptyOrWaterOrLava(level, windAdjustedPos)) {
                             hasBeenOutOfStone = true;
-                            level.setBlock(windAdjustedPos, state, 2);
+                            level.setBlock(windAdjustedPos, ACBlocks.AMBER_BLOCK.defaultBlockState(), 2);
+                            if (lastPos != null && (!isEmptyOrWaterOrLava(level, this.pointingUp ? lastPos.below() : lastPos.above()))) {
+                                level.setBlock(lastPos, ACBlocks.AMBER_GLASS.defaultBlockState(), 2);
+                            }
                         } else if (hasBeenOutOfStone && level.getBlockState(windAdjustedPos).is(BlockTags.BASE_STONE_OVERWORLD)) continue block1;
+                        lastPos = pos;
                         pos.move(this.pointingUp ? Direction.UP : Direction.DOWN);
                     }
                 }

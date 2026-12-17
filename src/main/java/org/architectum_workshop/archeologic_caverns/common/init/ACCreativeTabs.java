@@ -104,6 +104,7 @@ public interface ACCreativeTabs {
                 output.accept(Blocks.DEEPSLATE);
 
                 output.accept(ACBlocks.AVENTURINE);
+                output.accept(ACBlocks.SEEPING_AVENTURINE);
                 output.accept(ACBlocks.AVENTURINE_STAIRS);
                 output.accept(ACBlocks.AVENTURINE_SLAB);
                 output.accept(ACBlocks.AVENTURINE_WALL);
