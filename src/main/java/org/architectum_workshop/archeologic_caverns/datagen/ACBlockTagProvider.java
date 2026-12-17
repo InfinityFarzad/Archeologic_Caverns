@@ -144,7 +144,8 @@ public class ACBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                     ACBlocks.DEEPSLATE_LANTERN,
                     ACBlocks.CALCITE_LANTERN,
                     ACBlocks.DRIPSTONE_LANTERN,
-                    ACBlocks.SALT_LANTERN
+                    ACBlocks.SALT_LANTERN,
+                    ACBlocks.AVENTURINE_LANTERN
                 )
                 .add(
                         ACBlocks.SALT_BLOCK,
@@ -158,6 +159,7 @@ public class ACBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                         ACBlocks.AVENTURINE_SLAB,
                         ACBlocks.AVENTURINE_STAIRS,
                         ACBlocks.AVENTURINE,
+                        ACBlocks.SEEPING_AVENTURINE,
                         ACBlocks.AVENTURINE_WALL
                 )
                 .add(
@@ -166,8 +168,8 @@ public class ACBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 );
         valueLookupBuilder(
                 ConventionalBlockTags.STONES
-        ).add(ACBlocks.AVENTURINE);
-        valueLookupBuilder(BlockTags.LANTERNS).add(ACBlocks.DEEPSLATE_LANTERN, ACBlocks.CALCITE_LANTERN, ACBlocks.DRIPSTONE_LANTERN, ACBlocks.SALT_LANTERN);
+        ).add(ACBlocks.AVENTURINE, ACBlocks.SEEPING_AVENTURINE);
+        valueLookupBuilder(BlockTags.LANTERNS).add(ACBlocks.DEEPSLATE_LANTERN, ACBlocks.CALCITE_LANTERN, ACBlocks.DRIPSTONE_LANTERN, ACBlocks.SALT_LANTERN, ACBlocks.AVENTURINE_LANTERN);
         valueLookupBuilder(ACTags.Blocks.SALT_REPLACEABLE).add(Blocks.SAND).add(Blocks.GRAVEL);
     }
 }

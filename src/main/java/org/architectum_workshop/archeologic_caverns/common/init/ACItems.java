@@ -2,6 +2,7 @@ package org.architectum_workshop.archeologic_caverns.common.init;
 
 import net.akws.chiseled_lib.common.init.ChiseledLibComponents;
 import net.akws.chiseled_lib.common.item.component.ItemHighlightComponent;
+import net.fabricmc.fabric.api.registry.FuelValueEvents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -44,5 +45,11 @@ public interface ACItems {
         return item;
     }
 
-    static void init() {}
+
+    static void init() {
+        FuelValueEvents.BUILD.register((builder, _) -> {
+            builder.add(ACItems.AMBER, 200);
+            builder.add(ACBlocks.AMBER_GLASS, 800);
+        });
+    }
 }

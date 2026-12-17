@@ -33,7 +33,7 @@ public class ArcheologicCaverns implements ModInitializer {
     public static final String MOD_ID = "archeologic_caverns";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     //public static final List<UUID> uuids = List.of(UUID.fromString("74942ff65f8d4492b723dc82755e3440"), UUID.fromString(""), UUID.fromString(""), UUID.fromString(""), UUID.fromString(""), UUID.fromString(""));
-    public static HashMap<Identifier, List<ItemStack>> RITUALS = new HashMap<>();
+    public static HashMap<Identifier, Double> RITUALS = new HashMap<>();
 
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(MOD_ID, path);

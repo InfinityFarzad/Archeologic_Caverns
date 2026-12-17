@@ -116,6 +116,7 @@ public interface ACCreativeTabs {
                 output.accept(ACBlocks.AVENTURINE_BRICK_STAIRS);
                 output.accept(ACBlocks.AVENTURINE_BRICK_SLAB);
                 output.accept(ACBlocks.AVENTURINE_BRICK_WALL);
+                output.accept(ACBlocks.AVENTURINE_LANTERN);
 
 
                 output.accept(ACBlocks.SALT_BLOCK);
@@ -143,6 +144,7 @@ public interface ACCreativeTabs {
 
                 output.accept(ACBlocks.BRAZIER);
                 output.accept(ACBlocks.SOUL_BRAZIER);
+                output.accept(ACBlocks.ALTAR);
 
             })
             .icon(() -> new ItemStack(ACBlocks.CHISELED_DRIPSTONE))

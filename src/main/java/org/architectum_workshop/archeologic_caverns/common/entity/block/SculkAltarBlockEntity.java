@@ -84,17 +84,6 @@ public class SculkAltarBlockEntity extends BlockEntity {
     }
 
     private boolean isValidRitual() {
-        HashMap<Identifier, List<ItemStack>> list = new HashMap<>();
-        list.put(ArcheologicCaverns.id("gay"), List.of(new ItemStack(ACItems.AMBER), new ItemStack(ACItems.ITEM_OF_TRUE_GAYNESS)));
-        for (int i = 0; i < list.size(); i++) {
-            Identifier key = list.keySet().stream().toList().get(i);
-            List<ItemStack> value = list.get(key);
-            System.out.println(value);
-            System.out.println(items);
-            if (items.stream().allMatch((iten) -> iten.getItem().equals((value.get(items.indexOf(iten)).getItem())))) {
-                return true;
-            }
-        }
         return false;
     }
 

@@ -89,11 +89,13 @@ public interface ACBlocks {
     VoxelShape SALT_LANTERN_SHAPE = Shapes.or(Block.column(8.0, 0.0, 8.0), Block.column(10.0, 7.0, 11.0));
     VoxelShape DRIPSTONE_LANTERN_SHAPE_STANDING = Shapes.or(Block.column(12.0, 0.0, 6.0), Block.column(6.0, 6.0, 8.0));
     VoxelShape DRIPSTONE_LANTERN_SHAPE_HANGING = DRIPSTONE_LANTERN_SHAPE_STANDING.move(0.0, 0.1365, 0.0).optimize();
+    VoxelShape AVENTURINE_LANTERN_SHAPE_STANDING = Shapes.or(Block.column(8.0, 3.0, 8.0), Block.column(10.0, 8.0, 11.0), Block.column(10.0, 0.0, 3.0));
 
     Block CALCITE_LANTERN = register("calcite_lantern", i -> new ExpandedLanternBlock(i, (state) -> state.getValue(BlockStateProperties.HANGING) ? CALCITE_LANTERN_SHAPE_HANGING : CALCITE_LANTERN_SHAPE_STANDING), BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN));
     Block DEEPSLATE_LANTERN = register("deepslate_lantern", i -> new ExpandedLanternBlock(i, (state) -> state.getValue(BlockStateProperties.HANGING) ? DEEPSLATE_LANTERN_SHAPE_HANGING : DEEPSLATE_LANTERN_SHAPE_STANDING), BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN));
     Block DRIPSTONE_LANTERN = register("dripstone_lantern", i -> new ExpandedLanternBlock(i, (state) -> state.getValue(BlockStateProperties.HANGING) ? DRIPSTONE_LANTERN_SHAPE_HANGING : DRIPSTONE_LANTERN_SHAPE_STANDING), BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN));
     Block SALT_LANTERN = register("salt_lantern", i -> new ExpandedLanternBlock(i, (_) -> SALT_LANTERN_SHAPE), BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN));
+    Block AVENTURINE_LANTERN = register("aventurine_lantern", i -> new ExpandedLanternBlock(i, (_) -> AVENTURINE_LANTERN_SHAPE_STANDING), BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN));
 
     Block CALCITE_PILLAR = register("calcite_pillar", ConnectingPillarBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE));
     Block DRIPSTONE_PILLAR = register("dripstone_pillar", ConnectingPillarBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.DRIPSTONE_BLOCK));

@@ -3,8 +3,8 @@
 	"credit": "Made with Blockbench",
 	"texture_size": [32, 32],
 	"textures": {
-		"1": "block/texture",
-		"particle": "block/texture"
+		"1": "archeologic_caverns:block/lantern/aventurine_lantern",
+		"particle": "archeologic_caverns:item/aventurine_lantern"
 	},
 	"elements": [
 		{

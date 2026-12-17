@@ -7,18 +7,19 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.architectum_workshop.archeologic_caverns.common.util.functionalI.ToShapeInterface;
+
+import java.util.function.Function;
 
 public class ExpandedLanternBlock extends LanternBlock {
-    private final ToShapeInterface<BlockState> shape;
+    private final Function<BlockState, VoxelShape> shape;
 
-    public ExpandedLanternBlock(BlockBehaviour.Properties properties, ToShapeInterface<BlockState> shape) {
+    public ExpandedLanternBlock(BlockBehaviour.Properties properties, Function<BlockState, VoxelShape> shape) {
         super(properties);
         this.shape = shape;
     }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return shape.toShape(state);
+        return shape.apply(state);
     }
 }

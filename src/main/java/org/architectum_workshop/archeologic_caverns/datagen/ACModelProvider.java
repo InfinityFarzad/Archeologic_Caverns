@@ -42,10 +42,11 @@ public class ACModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
-        itemModelGenerators.createFlatItemModel(ACBlocks.CALCITE_LANTERN.asItem(), ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.createFlatItemModel(ACBlocks.DEEPSLATE_LANTERN.asItem(), ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.createFlatItemModel(ACBlocks.DRIPSTONE_LANTERN.asItem(), ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.createFlatItemModel(ACBlocks.SALT_LANTERN.asItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ACBlocks.CALCITE_LANTERN.asItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ACBlocks.DEEPSLATE_LANTERN.asItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ACBlocks.DRIPSTONE_LANTERN.asItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ACBlocks.SALT_LANTERN.asItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ACBlocks.AVENTURINE_LANTERN.asItem(), ModelTemplates.FLAT_ITEM);
         itemModelGenerators.createFlatItemModel(ACItems.AMBER, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ACItems.ITEM_OF_TRUE_GAYNESS, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ACItems.SHINEWICH, ModelTemplates.FLAT_ITEM);

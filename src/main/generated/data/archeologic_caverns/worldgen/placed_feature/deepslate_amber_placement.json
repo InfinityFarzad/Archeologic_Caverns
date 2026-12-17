@@ -2,15 +2,15 @@
   "feature": "archeologic_caverns:amber_cave_deepslate_blob",
   "placement": [
     {
-      "type": "minecraft:in_square"
-    },
-    {
       "type": "minecraft:count",
       "count": {
         "type": "minecraft:uniform",
         "max_inclusive": 80,
         "min_inclusive": 40
       }
+    },
+    {
+      "type": "minecraft:in_square"
     },
     {
       "type": "minecraft:height_range",
