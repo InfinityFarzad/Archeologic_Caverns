@@ -1,5 +1,6 @@
 // 26.1	-999999999-01-01T00:00:00	Archeologic Caverns/Block Loot Tables
 e956262d1f3d49a989eb9c381db3b874aee43e41 data/archeologic_caverns/loot_table/blocks/amber_block.json
+8a031500b74e4daa6e6c727549320a9c51b3b947 data/archeologic_caverns/loot_table/blocks/amber_glass.json
 41a96afc87196af0a2686a9272de11ea88f2e28d data/archeologic_caverns/loot_table/blocks/aventurine.json
 23e61ce0ce0878b27330918d0bde5c0b20b22afe data/archeologic_caverns/loot_table/blocks/aventurine_brick_slab.json
 17ac82aa8fb81a12e3a127aa9ecbb5a902c2b9da data/archeologic_caverns/loot_table/blocks/aventurine_brick_stairs.json

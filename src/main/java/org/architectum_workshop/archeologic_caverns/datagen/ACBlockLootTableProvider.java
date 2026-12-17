@@ -70,6 +70,7 @@ public class ACBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ACBlocks.DRIPSTONE_LANTERN);
 
         add(ACBlocks.AMBER_BLOCK, createSingleItemTable(ACItems.AMBER, ConstantValue.exactly(4)));
+        dropSelf(ACBlocks.AMBER_GLASS);
 
         dropSelf(ACBlocks.SALT_BLOCK);
         dropSelf(ACBlocks.SALT_WALL);

@@ -22,7 +22,7 @@ public interface ACPlacedFeatures {
 
     List<PlacementModifier> SALT_PLACED_FEATURE_MODIFIERS = List.of(InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, CountPlacement.of(3), BiomeFilter.biome());
     List<PlacementModifier> AMBER_COLUMN_PLACED_FEATURE_MODIFIERS = List.of(InSquarePlacement.spread(), RarityFilter.onAverageOnceEvery(1), CountPlacement.of(UniformInt.of(20, 50)), PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT, BiomeFilter.biome());
-    List<PlacementModifier> AMBER_CAVE_DEEPSLATE_BLOB_PLACED_FEATURE_MODIFIERS = List.of(InSquarePlacement.spread(), CountPlacement.of(UniformInt.of(10, 50)), PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT, BiomeFilter.biome());
+    List<PlacementModifier> AMBER_CAVE_DEEPSLATE_BLOB_PLACED_FEATURE_MODIFIERS = List.of(InSquarePlacement.spread(), CountPlacement.of(UniformInt.of(40, 80)), PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT, BiomeFilter.biome());
     List<PlacementModifier> AMBER_CAVE_SEEPING_AVENTURINE_BLOB_PLACED_FEATURE_MODIFIERS = List.of(InSquarePlacement.spread(), CountPlacement.of(UniformInt.of(10, 50)), PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT, BiomeFilter.biome());
 
 

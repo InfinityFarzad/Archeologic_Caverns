@@ -137,6 +137,7 @@ public interface ACCreativeTabs {
                 output.accept(ACBlocks.POTENT_SALT);
 
                 output.accept(ACBlocks.AMBER_BLOCK);
+                output.accept(ACBlocks.AMBER_GLASS);
 
 
                 output.accept(ACBlocks.BRAZIER);
