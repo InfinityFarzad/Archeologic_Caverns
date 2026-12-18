@@ -15,13 +15,10 @@ repositories {
 fabricApi {
 	configureDataGeneration {
 		client = true
+		modId = "archeologic_caverns"
 	}
 }
-loom {
 
-	accessWidenerPath = file("src/main/resources/${project.modid}.classtweaker")
-
-}
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -30,7 +27,7 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	implementation "com.github.glitchfiend:TerraBlender-fabric:${minecraft_version}-${terrablender_version}"
-	implementation "maven.modrinth:chiseled-lib:${project.chiseled_lib_version}"
+	implementation(project(":ChiseledLib"))
 }
 
 processResources {
@@ -44,14 +41,6 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
-}
-
-loom {
-	runs {
-		client {
-			programArguments.addAll("--uuid=5fc814d8-e485-4977-be1f-e1bb028c1929", "--username=InfinityFarzad")
-		}
-	}
 }
 
 java {
@@ -68,7 +57,7 @@ jar {
 	def projectName = project.name
 	inputs.property "projectName", projectName
 
-	from("ASSET_LICENSE") {
+	from("LICENSE") {
 		rename { "${it}_$projectName"}
 	}
 }

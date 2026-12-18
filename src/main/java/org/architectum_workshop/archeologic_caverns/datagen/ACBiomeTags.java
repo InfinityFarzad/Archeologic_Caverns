@@ -6,7 +6,7 @@ import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.biome.Biome;
-import org.architectum_workshop.archeologic_caverns.common.init.ACBiomes;
+import org.architectum_workshop.archeologic_caverns.common.init.worldgen.ACBiomes;
 
 import java.util.concurrent.CompletableFuture;
 

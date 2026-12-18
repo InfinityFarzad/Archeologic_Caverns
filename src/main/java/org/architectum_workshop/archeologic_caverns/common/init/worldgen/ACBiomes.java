@@ -1,4 +1,4 @@
-package org.architectum_workshop.archeologic_caverns.common.init;
+package org.architectum_workshop.archeologic_caverns.common.init.worldgen;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;

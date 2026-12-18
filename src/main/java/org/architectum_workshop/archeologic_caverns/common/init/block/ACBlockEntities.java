@@ -1,4 +1,4 @@
-package org.architectum_workshop.archeologic_caverns.common.init;
+package org.architectum_workshop.archeologic_caverns.common.init.block;
 
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Registry;
@@ -13,7 +13,7 @@ import org.architectum_workshop.archeologic_caverns.common.entity.block.SculkAlt
 public interface ACBlockEntities {
 
     BlockEntityType<SculkAltarBlockEntity> SCULK_ALTAR_BLOCK_ENTITY = register(
-            "sculk_altar", SculkAltarBlockEntity::new, ACBlocks.ALTAR
+            "sculk_altar", SculkAltarBlockEntity::new, ACBlocks.ALTAR.getBlock()
     );
 
     static <T extends BlockEntity> BlockEntityType<T> register(String name, FabricBlockEntityTypeBuilder.Factory<? extends T> entityFactory, Block... blocks) {

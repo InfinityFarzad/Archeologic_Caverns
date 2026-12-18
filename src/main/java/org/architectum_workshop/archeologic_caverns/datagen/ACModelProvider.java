@@ -6,8 +6,8 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TexturedModel;
-import org.architectum_workshop.archeologic_caverns.common.init.ACBlocks;
-import org.architectum_workshop.archeologic_caverns.common.init.ACItems;
+import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlocks;
+import org.architectum_workshop.archeologic_caverns.common.init.item.ACItems;
 
 public class ACModelProvider extends FabricModelProvider {
     public ACModelProvider(FabricPackOutput output) {
@@ -16,42 +16,42 @@ public class ACModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
-        blockModelGenerators.family(ACBlocks.POLISHED_DRIPSTONE).slab(ACBlocks.POLISHED_DRIPSTONE_SLAB).stairs(ACBlocks.POLISHED_DRIPSTONE_STAIRS).wall(ACBlocks.POLISHED_DRIPSTONE_WALL);
-        blockModelGenerators.family(ACBlocks.DRIPSTONE_BRICKS).wall(ACBlocks.DRIPSTONE_BRICK_WALL).slab(ACBlocks.DRIPSTONE_BRICK_SLAB).stairs(ACBlocks.DRIPSTONE_BRICK_STAIRS);
-        blockModelGenerators.family(ACBlocks.DRIPSTONE_TILES).wall(ACBlocks.DRIPSTONE_TILE_WALL).slab(ACBlocks.DRIPSTONE_TILE_SLAB).stairs(ACBlocks.DRIPSTONE_TILE_STAIRS);
+        blockModelGenerators.family(ACBlocks.POLISHED_DRIPSTONE.getBlock()).slab(ACBlocks.POLISHED_DRIPSTONE_SLAB.getBlock()).stairs(ACBlocks.POLISHED_DRIPSTONE_STAIRS.getBlock()).wall(ACBlocks.POLISHED_DRIPSTONE_WALL.getBlock());
+        blockModelGenerators.family(ACBlocks.DRIPSTONE_BRICKS.getBlock()).wall(ACBlocks.DRIPSTONE_BRICK_WALL.getBlock()).slab(ACBlocks.DRIPSTONE_BRICK_SLAB.getBlock()).stairs(ACBlocks.DRIPSTONE_BRICK_STAIRS.getBlock());
+        blockModelGenerators.family(ACBlocks.DRIPSTONE_TILES.getBlock()).wall(ACBlocks.DRIPSTONE_TILE_WALL.getBlock()).slab(ACBlocks.DRIPSTONE_TILE_SLAB.getBlock()).stairs(ACBlocks.DRIPSTONE_TILE_STAIRS.getBlock());
 
-        blockModelGenerators.family(ACBlocks.AVENTURINE).slab(ACBlocks.AVENTURINE_SLAB).stairs(ACBlocks.AVENTURINE_STAIRS).wall(ACBlocks.AVENTURINE_WALL);
-        blockModelGenerators.family(ACBlocks.POLISHED_AVENTURINE).slab(ACBlocks.POLISHED_AVENTURINE_SLAB).stairs(ACBlocks.POLISHED_AVENTURINE_STAIRS).wall(ACBlocks.POLISHED_AVENTURINE_WALL);
-        blockModelGenerators.family(ACBlocks.AVENTURINE_BRICKS).wall(ACBlocks.AVENTURINE_BRICK_WALL).slab(ACBlocks.AVENTURINE_BRICK_SLAB).stairs(ACBlocks.AVENTURINE_BRICK_STAIRS);
+        blockModelGenerators.family(ACBlocks.AVENTURINE.getBlock()).slab(ACBlocks.AVENTURINE_SLAB.getBlock()).stairs(ACBlocks.AVENTURINE_STAIRS.getBlock()).wall(ACBlocks.AVENTURINE_WALL.getBlock());
+        blockModelGenerators.family(ACBlocks.POLISHED_AVENTURINE.getBlock()).slab(ACBlocks.POLISHED_AVENTURINE_SLAB.getBlock()).stairs(ACBlocks.POLISHED_AVENTURINE_STAIRS.getBlock()).wall(ACBlocks.POLISHED_AVENTURINE_WALL.getBlock());
+        blockModelGenerators.family(ACBlocks.AVENTURINE_BRICKS.getBlock()).wall(ACBlocks.AVENTURINE_BRICK_WALL.getBlock()).slab(ACBlocks.AVENTURINE_BRICK_SLAB.getBlock()).stairs(ACBlocks.AVENTURINE_BRICK_STAIRS.getBlock());
 
-        blockModelGenerators.family(ACBlocks.POLISHED_CALCITE).slab(ACBlocks.POLISHED_CALCITE_SLAB).stairs(ACBlocks.POLISHED_CALCITE_STAIRS).wall(ACBlocks.POLISHED_CALCITE_WALL);
-        blockModelGenerators.family(ACBlocks.CALCITE_BRICKS).wall(ACBlocks.CALCITE_BRICK_WALL).slab(ACBlocks.CALCITE_BRICK_SLAB).stairs(ACBlocks.CALCITE_BRICK_STAIRS);
-        blockModelGenerators.family(ACBlocks.CALCITE_TILES).wall(ACBlocks.CALCITE_TILE_WALL).slab(ACBlocks.CALCITE_TILE_SLAB).stairs(ACBlocks.CALCITE_TILE_STAIRS);
+        blockModelGenerators.family(ACBlocks.POLISHED_CALCITE.getBlock()).slab(ACBlocks.POLISHED_CALCITE_SLAB.getBlock()).stairs(ACBlocks.POLISHED_CALCITE_STAIRS.getBlock()).wall(ACBlocks.POLISHED_CALCITE_WALL.getBlock());
+        blockModelGenerators.family(ACBlocks.CALCITE_BRICKS.getBlock()).wall(ACBlocks.CALCITE_BRICK_WALL.getBlock()).slab(ACBlocks.CALCITE_BRICK_SLAB.getBlock()).stairs(ACBlocks.CALCITE_BRICK_STAIRS.getBlock());
+        blockModelGenerators.family(ACBlocks.CALCITE_TILES.getBlock()).wall(ACBlocks.CALCITE_TILE_WALL.getBlock()).slab(ACBlocks.CALCITE_TILE_SLAB.getBlock()).stairs(ACBlocks.CALCITE_TILE_STAIRS.getBlock());
 
-        blockModelGenerators.createTrivialBlock(ACBlocks.CHISELED_DRIPSTONE, TexturedModel.COLUMN);
-        blockModelGenerators.createTrivialBlock(ACBlocks.CHISELED_CALCITE, TexturedModel.COLUMN);
+        blockModelGenerators.createTrivialBlock(ACBlocks.CHISELED_DRIPSTONE.getBlock(), TexturedModel.COLUMN);
+        blockModelGenerators.createTrivialBlock(ACBlocks.CHISELED_CALCITE.getBlock(), TexturedModel.COLUMN);
 
-        blockModelGenerators.family(ACBlocks.SALT_BLOCK).slab(ACBlocks.SALT_SLAB).stairs(ACBlocks.SALT_STAIRS).wall(ACBlocks.SALT_WALL).pressurePlate(ACBlocks.SALT_PRESSURE_PLATE);
-        blockModelGenerators.family(ACBlocks.SALT_BRICKS).wall(ACBlocks.SALT_BRICK_WALL).slab(ACBlocks.SALT_BRICK_SLAB).stairs(ACBlocks.SALT_BRICK_STAIRS);
-        blockModelGenerators.family(ACBlocks.POLISHED_SALT).wall(ACBlocks.POLISHED_SALT_WALL).slab(ACBlocks.POLISHED_SALT_SLAB).stairs(ACBlocks.POLISHED_SALT_STAIRS);
-        blockModelGenerators.createTrivialCube(ACBlocks.POTENT_SALT);
-        blockModelGenerators.createTrivialCube(ACBlocks.AMBER_GLASS);
-        blockModelGenerators.createTrivialCube(ACBlocks.SEEPING_AVENTURINE);
+        blockModelGenerators.family(ACBlocks.SALT_BLOCK.getBlock()).slab(ACBlocks.SALT_SLAB.getBlock()).stairs(ACBlocks.SALT_STAIRS.getBlock()).wall(ACBlocks.SALT_WALL.getBlock()).pressurePlate(ACBlocks.SALT_PRESSURE_PLATE.getBlock());
+        blockModelGenerators.family(ACBlocks.SALT_BRICKS.getBlock()).wall(ACBlocks.SALT_BRICK_WALL.getBlock()).slab(ACBlocks.SALT_BRICK_SLAB.getBlock()).stairs(ACBlocks.SALT_BRICK_STAIRS.getBlock());
+        blockModelGenerators.family(ACBlocks.POLISHED_SALT.getBlock()).wall(ACBlocks.POLISHED_SALT_WALL.getBlock()).slab(ACBlocks.POLISHED_SALT_SLAB.getBlock()).stairs(ACBlocks.POLISHED_SALT_STAIRS.getBlock());
+        blockModelGenerators.createTrivialCube(ACBlocks.POTENT_SALT.getBlock());
+        blockModelGenerators.createTrivialCube(ACBlocks.AMBER_GLASS.getBlock());
+        blockModelGenerators.createTrivialCube(ACBlocks.SEEPING_AVENTURINE.getBlock());
 
     }
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
-        itemModelGenerators.generateFlatItem(ACBlocks.CALCITE_LANTERN.asItem(), ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(ACBlocks.DEEPSLATE_LANTERN.asItem(), ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(ACBlocks.DRIPSTONE_LANTERN.asItem(), ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(ACBlocks.SALT_LANTERN.asItem(), ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(ACBlocks.AVENTURINE_LANTERN.asItem(), ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.createFlatItemModel(ACItems.AMBER, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(ACItems.ITEM_OF_TRUE_GAYNESS, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(ACItems.SHINEWICH, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(ACItems.CUPRIC_STEW, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(ACItems.PLATE_OF_NAILS, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ACBlocks.CALCITE_LANTERN.getItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ACBlocks.DEEPSLATE_LANTERN.getItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ACBlocks.DRIPSTONE_LANTERN.getItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ACBlocks.SALT_LANTERN.getItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ACBlocks.AVENTURINE_LANTERN.getItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.createFlatItemModel(ACItems.AMBER.item(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ACItems.ITEM_OF_TRUE_GAYNESS.item(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ACItems.SHINEWICH.item(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ACItems.CUPRIC_STEW.item(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ACItems.PLATE_OF_NAILS.item(), ModelTemplates.FLAT_ITEM);
     }
 
 }

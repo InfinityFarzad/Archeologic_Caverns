@@ -19,21 +19,18 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.architectum_workshop.archeologic_caverns.common.entity.block.SculkAltarBlockEntity;
-import org.architectum_workshop.archeologic_caverns.common.init.ACBlockEntities;
+import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlockEntities;
 import org.jspecify.annotations.Nullable;
 
 public class SculkAltarBlock extends BaseEntityBlock {
 
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
-
-    public static final MapCodec<SculkAltarBlock> CODEC = simpleCodec(SculkAltarBlock::new);
     public static final VoxelShape SHAPE = box(0, 0, 0, 16, 6, 16);
 
     public SculkAltarBlock(Properties properties) {
@@ -94,9 +91,9 @@ public class SculkAltarBlock extends BaseEntityBlock {
 
     private void particleTick(Level level, BlockPos pos, BlockState state, SculkAltarBlockEntity entity) {
         if (entity.isCrafting()) {
-            Vec3 pos2 = pos.getCenter();
+            Vec3 particlePos = Vec3.atCenterOf(pos);
             if (level instanceof ServerLevel serverLevel) {
-                serverLevel.sendParticles(ParticleTypes.ASH, pos2.x, pos2.y, pos2.z, 4, 0,0,0, 2);
+                serverLevel.sendParticles(ParticleTypes.ASH, particlePos.x, particlePos.y, particlePos.z, 4, 0,0,0, 2);
             }
         }
     }
@@ -109,11 +106,6 @@ public class SculkAltarBlock extends BaseEntityBlock {
     @Override
     protected BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

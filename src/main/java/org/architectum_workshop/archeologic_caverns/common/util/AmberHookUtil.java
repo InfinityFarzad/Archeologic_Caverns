@@ -7,8 +7,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import org.architectum_workshop.archeologic_caverns.common.init.ACAttachments;
-import org.architectum_workshop.archeologic_caverns.common.init.ACItems;
+import org.architectum_workshop.archeologic_caverns.common.init.entity.ACAttachments;
+import org.architectum_workshop.archeologic_caverns.common.init.item.ACItems;
 import org.architectum_workshop.archeologic_caverns.common.util.datatype.ClimbPos;
 
 public class AmberHookUtil {
@@ -26,7 +26,7 @@ public class AmberHookUtil {
     }
 
     public static boolean isUsingAmberHook(Player player) {
-        return player.isUsingItem() && player.getUseItem().getItem() == ACItems.AMBER_HOOK;
+        return player.isUsingItem() && player.getUseItem().getItem() == ACItems.AMBER_HOOK.item();
     }
 
     public static void handleMovement(Player player, Input input) {

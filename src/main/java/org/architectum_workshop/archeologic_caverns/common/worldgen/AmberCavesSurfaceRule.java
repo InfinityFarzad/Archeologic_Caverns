@@ -1,24 +1,33 @@
 package org.architectum_workshop.archeologic_caverns.common.worldgen;
 
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.levelgen.SurfaceRules;
-import org.architectum_workshop.archeologic_caverns.common.init.ACBiomes;
-import org.architectum_workshop.archeologic_caverns.common.init.ACBlocks;
+import net.minecraft.world.level.levelgen.material.MaterialRules;
+import net.minecraft.world.level.levelgen.material.condition.MaterialCondition;
+import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
+import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
+import org.architectum_workshop.archeologic_caverns.common.init.worldgen.ACBiomes;
+import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlocks;
 
 public class AmberCavesSurfaceRule {
-    private static final SurfaceRules.RuleSource AVANTURINE = makeStateRule(ACBlocks.AVENTURINE);
+    public static final ResourceKey<MaterialRule> AMBER_CAVE_SURFACE = ResourceKey.create(Registries.MATERIAL_RULE, ArcheologicCaverns.id("material_rules"));
 
-    protected static SurfaceRules.RuleSource makeRules()
+    private static final MaterialRule AVANTURINE = makeStateRule(ACBlocks.AVENTURINE.getBlock());
+
+    protected static MaterialRule makeRules(HolderGetter<Biome> biomes)
     {
-        SurfaceRules.ConditionSource isAtOrAboveWaterLevel = SurfaceRules.waterBlockCheck(-1, 0);
+        MaterialCondition condition = MaterialRules.waterBlockCheck(-1, 0);
 
-        return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(ACBiomes.AMBER_CAVES), AVANTURINE)
+        return MaterialRules.sequence(
+                MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ACBiomes.AMBER_CAVES), AVANTURINE)
         );
     }
 
-    private static SurfaceRules.RuleSource makeStateRule(Block block) {
-        return SurfaceRules.state(block.defaultBlockState());
+    private static MaterialRule makeStateRule(Block block) {
+        return MaterialRules.state(block.defaultBlockState());
     }
 
 }

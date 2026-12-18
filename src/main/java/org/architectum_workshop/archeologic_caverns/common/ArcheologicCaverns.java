@@ -14,12 +14,20 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.tags.BiomeTags;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import org.architectum_workshop.archeologic_caverns.client.init.ACParticles;
 import org.architectum_workshop.archeologic_caverns.common.init.*;
+import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlockEntities;
+import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlocks;
+import org.architectum_workshop.archeologic_caverns.common.init.entity.ACAttachments;
+import org.architectum_workshop.archeologic_caverns.common.init.entity.ACEntities;
+import org.architectum_workshop.archeologic_caverns.common.init.item.ACComponents;
+import org.architectum_workshop.archeologic_caverns.common.init.item.ACCreativeTabs;
+import org.architectum_workshop.archeologic_caverns.common.init.item.ACItems;
+import org.architectum_workshop.archeologic_caverns.common.init.item.ACToolMaterials;
+import org.architectum_workshop.archeologic_caverns.common.init.worldgen.ACBiomes;
+import org.architectum_workshop.archeologic_caverns.common.init.worldgen.ACPlacedFeatures;
 import org.architectum_workshop.archeologic_caverns.common.item.CleaverItem;
 import org.architectum_workshop.archeologic_caverns.common.reload_listener.ItemWorthReloadListener;
 import org.architectum_workshop.archeologic_caverns.common.util.CleaverUtil;
@@ -27,12 +35,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.HashMap;
-import java.util.List;
 
 public class ArcheologicCaverns implements ModInitializer {
     public static final String MOD_ID = "archeologic_caverns";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
-    //public static final List<UUID> uuids = List.of(UUID.fromString("74942ff65f8d4492b723dc82755e3440"), UUID.fromString(""), UUID.fromString(""), UUID.fromString(""), UUID.fromString(""), UUID.fromString(""));
     public static HashMap<Identifier, Double> RITUALS = new HashMap<>();
 
     public static Identifier id(String path) {
@@ -88,7 +94,7 @@ public class ArcheologicCaverns implements ModInitializer {
         );
 
         ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(id("item_worth"), new ItemWorthReloadListener());
-        DefaultItemComponentEvents.MODIFY.register((context) -> context.modify(ACItems.CLEAVER, i -> i.set(DataComponents.WEAPON, new Weapon(2, 1.8f))));
+        DefaultItemComponentEvents.MODIFY.register((context) -> context.modify(ACItems.CLEAVER.item(), i -> i.set(DataComponents.WEAPON, new Weapon(2, 1.8f))));
         FabricLoader.getInstance().getModContainer(MOD_ID).ifPresent(modContainer -> ResourceLoader.registerBuiltinPack(id("copper_reforged"), modContainer, Component.literal("Copper Reforged"), PackActivationType.DEFAULT_ENABLED));
     }
 

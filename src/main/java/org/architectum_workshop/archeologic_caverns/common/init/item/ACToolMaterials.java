@@ -1,4 +1,4 @@
-package org.architectum_workshop.archeologic_caverns.common.init;
+package org.architectum_workshop.archeologic_caverns.common.init.item;
 
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;

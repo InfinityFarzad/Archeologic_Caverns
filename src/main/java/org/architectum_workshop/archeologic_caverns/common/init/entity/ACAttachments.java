@@ -1,4 +1,4 @@
-package org.architectum_workshop.archeologic_caverns.common.init;
+package org.architectum_workshop.archeologic_caverns.common.init.entity;
 
 import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;

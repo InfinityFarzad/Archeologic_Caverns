@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemMode
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemStack;
-import org.architectum_workshop.archeologic_caverns.common.init.ACComponents;
+import org.architectum_workshop.archeologic_caverns.common.init.item.ACComponents;
 import org.architectum_workshop.archeologic_caverns.common.item.AmethystGreataxeItem;
 import org.jspecify.annotations.Nullable;
 

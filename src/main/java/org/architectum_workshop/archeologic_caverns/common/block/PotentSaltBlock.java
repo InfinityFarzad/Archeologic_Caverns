@@ -9,7 +9,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import org.architectum_workshop.archeologic_caverns.common.init.ACDamageTypes;
+import org.architectum_workshop.archeologic_caverns.common.init.entity.ACDamageTypes;
 
 public class PotentSaltBlock extends Block {
     public PotentSaltBlock(Properties properties) {

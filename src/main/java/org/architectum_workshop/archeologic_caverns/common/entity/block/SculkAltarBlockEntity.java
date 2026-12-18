@@ -4,7 +4,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ProblemReporter;
@@ -16,11 +15,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.TagValueOutput;
 import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
-import org.architectum_workshop.archeologic_caverns.common.init.ACBlockEntities;
-import org.architectum_workshop.archeologic_caverns.common.init.ACItems;
+import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlockEntities;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 
 public class SculkAltarBlockEntity extends BlockEntity {

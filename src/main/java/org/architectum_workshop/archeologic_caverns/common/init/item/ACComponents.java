@@ -1,4 +1,4 @@
-package org.architectum_workshop.archeologic_caverns.common.init;
+package org.architectum_workshop.archeologic_caverns.common.init.item;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.core.Registry;

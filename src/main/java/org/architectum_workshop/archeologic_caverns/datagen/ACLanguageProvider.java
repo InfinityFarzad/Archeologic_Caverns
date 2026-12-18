@@ -7,9 +7,9 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import org.architectum_workshop.archeologic_caverns.common.init.ACBlocks;
-import org.architectum_workshop.archeologic_caverns.common.init.ACCreativeTabs;
-import org.architectum_workshop.archeologic_caverns.common.init.ACItems;
+import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlocks;
+import org.architectum_workshop.archeologic_caverns.common.init.item.ACCreativeTabs;
+import org.architectum_workshop.archeologic_caverns.common.init.item.ACItems;
 
 import java.util.Arrays;
 import java.util.List;
@@ -29,10 +29,10 @@ public class ACLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("painting.archeologic_caverns.friend_shrub.author", "mongocat");
         translationBuilder.add("painting.archeologic_caverns.friend_shrub.title", "Friend Shrub");
 
-        translationBuilder.add(ACCreativeTabs.BLOCKS_CREATIVE_TAB_KEY, "Cavern Blocks");
-        translationBuilder.add(ACCreativeTabs.ITEM_CREATIVE_TAB_KEY, "Cavern Items");
+        translationBuilder.addCreativeModeTab(ACCreativeTabs.BLOCKS_CREATIVE_TAB_KEY, "Cavern Blocks");
+        translationBuilder.addCreativeModeTab(ACCreativeTabs.ITEM_CREATIVE_TAB_KEY, "Cavern Items");
         translationBuilder.add("death.attack.inSalt", "%1$s had too much salt in the wounds");
-        translationBuilder.add("item.archeologic_caverns.cleaver_bonus", " -Increases Item Harvest");
+        translationBuilder.add("registryItem.archeologic_caverns.cleaver_bonus", " -Increases Item Harvest");
         translationBuilder.add("tooltip.archeologic_caverns.cleaver_drop_bonus", "+300% Item Drops");
         translationBuilder.add("tooltip.archeologic_caverns.cleaver_explain", " Attacking enemies absorbs blood that can be utilized for more damage");
         translationBuilder.add("tooltip.archeologic_caverns.artifact_explain", "Hold [ %s ] for info");

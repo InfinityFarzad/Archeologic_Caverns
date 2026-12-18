@@ -16,8 +16,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
-import org.architectum_workshop.archeologic_caverns.common.init.ACDamageTypes;
-import org.architectum_workshop.archeologic_caverns.common.init.ACEntities;
+import org.architectum_workshop.archeologic_caverns.common.init.entity.ACDamageTypes;
+import org.architectum_workshop.archeologic_caverns.common.init.entity.ACEntities;
 
 import java.util.ArrayList;
 

@@ -28,7 +28,7 @@ public class ItemOfTrueGaynessItem extends Item implements ArtifactTooltipImpl {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        player.sendOverlayMessage(Component.literal("You are not gay enough to use this item.").withColor(color));
+        player.sendOverlayMessage(Component.literal("You are not gay enough to use this registryItem.").withColor(color));
         return InteractionResult.SUCCESS;
     }
 }

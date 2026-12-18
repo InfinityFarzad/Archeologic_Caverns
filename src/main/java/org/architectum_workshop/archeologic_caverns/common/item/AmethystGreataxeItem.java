@@ -16,26 +16,27 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
-import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import org.architectum_workshop.archeologic_caverns.common.entity.AxeShardEntity;
-import org.architectum_workshop.archeologic_caverns.common.init.ACComponents;
+import org.architectum_workshop.archeologic_caverns.common.init.item.ACComponents;
 import org.architectum_workshop.archeologic_caverns.common.init.ACTags;
 import org.architectum_workshop.archeologic_caverns.common.item.impl.ArtifactTooltipImpl;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class AmethystGreataxeItem extends AxeItem implements ArtifactTooltipImpl, CustomEffectsItem, CustomAttackItem {
+public class AmethystGreataxeItem extends Item implements ArtifactTooltipImpl, CustomEffectsItem, CustomAttackItem {
 
     public static final float MAX_AMETHYST_AXE_CHARGE = 40;
 
     public AmethystGreataxeItem(Properties properties, float attackDamage, float attackSpeed) {
-        super(new ToolMaterial(BlockTags.INCORRECT_FOR_COPPER_TOOL, 520, 1561, 0.0f, 15, ACTags.Items.AMETHYST_TOOL_REPAIRABLE), attackDamage, attackSpeed, properties.component(ACComponents.GREATAXE_SHATTERED, 0.f).component(ACComponents.GREATAXE_CHARGE, false));
+        super(properties.component(ACComponents.GREATAXE_SHATTERED, 0.f).axe(new ToolMaterial(BlockTags.INCORRECT_FOR_COPPER_TOOL, 520, 1561, 0.0f, 15, ACTags.Items.AMETHYST_TOOL_REPAIRABLE), attackDamage, attackSpeed).component(ACComponents.GREATAXE_CHARGE, false));
     }
 
     @Override
@@ -51,7 +52,7 @@ public class AmethystGreataxeItem extends AxeItem implements ArtifactTooltipImpl
         return player.hasInfiniteMaterials() || player.getInventory().contains(ACTags.Items.AMETHYST_TOOL_REPAIRABLE);
     }
 
-    private void processAmo(Player player, Level level) {
+    private void processAmo(Player player) {
         Inventory playerInv = player.getInventory();
         int slot = -1;
         boolean found = false;
@@ -84,8 +85,8 @@ public class AmethystGreataxeItem extends AxeItem implements ArtifactTooltipImpl
                 stack.set(ACComponents.GREATAXE_SHATTERED, 0.f);
                 stack.set(ACComponents.GREATAXE_CHARGE, true);
                 player.getCooldowns().addCooldown(stack, 15);
-                if (level instanceof ServerLevel serverLevel) {
-                    processAmo(player, level);
+                if (level instanceof ServerLevel) {
+                    processAmo(player);
                 }
             }
             player.playSound(SoundEvents.AMETHYST_BLOCK_PLACE);
@@ -93,7 +94,7 @@ public class AmethystGreataxeItem extends AxeItem implements ArtifactTooltipImpl
         } else {
             stack.set(ACComponents.GREATAXE_SHATTERED, getCharge(stack) - 10.f);
             player.playSound(SoundEvents.AMETHYST_CLUSTER_HIT);
-            player.swing(hand);
+            player.swing(hand, SwingAnimation.DEFAULT, false);
 
             if (level instanceof ServerLevel serverLevel) {
                 for (int i = 0; i < 1; i++) {
