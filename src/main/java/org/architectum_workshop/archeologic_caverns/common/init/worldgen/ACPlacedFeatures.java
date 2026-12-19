@@ -7,7 +7,7 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.UniformInt;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.*;
 import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
 
@@ -26,12 +26,12 @@ public interface ACPlacedFeatures {
     List<PlacementModifier> AMBER_CAVE_SEEPING_AVENTURINE_BLOB_PLACED_FEATURE_MODIFIERS = List.of(CountPlacement.of(UniformInt.of(10, 50)) , InSquarePlacement.spread(), PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT, BiomeFilter.biome());
 
 
-    static void configure(BootstrapContext<PlacedFeature> context) {
-        HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
-        Holder.Reference<ConfiguredFeature<?, ?>> salt = configuredFeatures.getOrThrow(ACFeatures.SALT_CLUSTER_KEY);
-        Holder.Reference<ConfiguredFeature<?, ?>> amber_column = configuredFeatures.getOrThrow(ACFeatures.AMBER_COLUMN_KEY);
-        Holder.Reference<ConfiguredFeature<?, ?>> amber_cave_deepslate_blob = configuredFeatures.getOrThrow(ACFeatures.AMBER_CAVE_DEEPSLATE_BLOB);
-        Holder.Reference<ConfiguredFeature<?, ?>> amber_cave_seeping_aventurine_blob = configuredFeatures.getOrThrow(ACFeatures.AMBER_CAVE_SEEPING_AVENTURINE_BLOB);
+    static void bootstrap(BootstrapContext<PlacedFeature> context) {
+        HolderGetter<Feature> features = context.lookup(Registries.FEATURE);
+        Holder.Reference<Feature> salt = features.getOrThrow(ACFeatures.SALT_CLUSTER_KEY);
+        Holder.Reference<Feature> amber_column = features.getOrThrow(ACFeatures.AMBER_COLUMN_KEY);
+        Holder.Reference<Feature> amber_cave_deepslate_blob = features.getOrThrow(ACFeatures.AMBER_CAVE_DEEPSLATE_BLOB);
+        Holder.Reference<Feature> amber_cave_seeping_aventurine_blob = features.getOrThrow(ACFeatures.AMBER_CAVE_SEEPING_AVENTURINE_BLOB);
 
         context.register(SALT_PLACED_FEATURE, new PlacedFeature(salt, SALT_PLACED_FEATURE_MODIFIERS));
         context.register(AMBER_COLUMN_PLACED_FEATURE, new PlacedFeature(amber_column, AMBER_COLUMN_PLACED_FEATURE_MODIFIERS));

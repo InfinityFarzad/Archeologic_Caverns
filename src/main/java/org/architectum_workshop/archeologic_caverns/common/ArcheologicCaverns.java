@@ -9,7 +9,9 @@ import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
@@ -27,6 +29,7 @@ import org.architectum_workshop.archeologic_caverns.common.init.item.ACCreativeT
 import org.architectum_workshop.archeologic_caverns.common.init.item.ACItems;
 import org.architectum_workshop.archeologic_caverns.common.init.item.ACToolMaterials;
 import org.architectum_workshop.archeologic_caverns.common.init.worldgen.ACBiomes;
+import org.architectum_workshop.archeologic_caverns.common.init.worldgen.ACFeatures;
 import org.architectum_workshop.archeologic_caverns.common.init.worldgen.ACPlacedFeatures;
 import org.architectum_workshop.archeologic_caverns.common.item.CleaverItem;
 import org.architectum_workshop.archeologic_caverns.common.reload_listener.ItemWorthReloadListener;
@@ -75,7 +78,7 @@ public class ArcheologicCaverns implements ModInitializer {
                 GenerationStep.Decoration.RAW_GENERATION,
                 ACPlacedFeatures.SALT_PLACED_FEATURE);
 
-        BiomeModifications.addFeature(
+        /*BiomeModifications.addFeature(
                 BiomeSelectors.foundInOverworld().and(BiomeSelectors.includeByKey(ACBiomes.AMBER_CAVES)),
                 GenerationStep.Decoration.RAW_GENERATION,
                 ACPlacedFeatures.AMBER_COLUMN_PLACED_FEATURE
@@ -91,7 +94,7 @@ public class ArcheologicCaverns implements ModInitializer {
                 BiomeSelectors.foundInOverworld().and(BiomeSelectors.includeByKey(ACBiomes.AMBER_CAVES)),
                 GenerationStep.Decoration.RAW_GENERATION,
                 ACPlacedFeatures.AMBER_CAVE_SEEPING_AVENTURINE_BLOB
-        );
+        );*/
 
         ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(id("item_worth"), new ItemWorthReloadListener());
         DefaultItemComponentEvents.MODIFY.register((context) -> context.modify(ACItems.CLEAVER.item(), i -> i.set(DataComponents.WEAPON, new Weapon(2, 1.8f))));

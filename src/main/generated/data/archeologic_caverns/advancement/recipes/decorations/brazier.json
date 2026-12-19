@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "archeologic_caverns:brazier"
+        "recipes": "archeologic_caverns:brazier"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

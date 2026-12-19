@@ -2,9 +2,7 @@ package org.architectum_workshop.archeologic_caverns.client.render.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.item.ItemModelResolver;
@@ -39,8 +37,6 @@ public class AxeShardEntityRenderer extends EntityRenderer<AxeShardEntity, AxeSh
 
     @Override
     public void submit(AxeShardRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
-
-
         submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.debugFilledBox(), (pose, vertexConsumer) -> {
             Vec3 entityPos = new Vec3(state.x, state.y, state.z);
             Vec3 cameraPos = camera.pos;
@@ -60,14 +56,12 @@ public class AxeShardEntityRenderer extends EntityRenderer<AxeShardEntity, AxeSh
         });
         poseStack.pushPose();
         Quaternionf rot = new Quaternionf();
-        poseStack.mulPose(rot.rotateY((float) Math.toRadians(state.YRot - 90.0F)).rotateZ((float) Math.toDegrees(state.XRot)));
+        poseStack.rotate(rot.rotateY((float) Math.toRadians(state.YRot - 90.0F)).rotateZ((float) Math.toDegrees(state.XRot)));
         state.item.submit(poseStack, submitNodeCollector, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
         poseStack.popPose();
         super.submit(state, poseStack, submitNodeCollector, camera);
 
     }
-
-
 
     @Override
     public AxeShardRenderState createRenderState() {
@@ -75,8 +69,8 @@ public class AxeShardEntityRenderer extends EntityRenderer<AxeShardEntity, AxeSh
     }
 
     @Override
-    public boolean shouldRender(AxeShardEntity entity, Frustum culler, double camX, double camY, double camZ) {
-        return true;
+    protected void finalizeRenderState(AxeShardEntity entity, AxeShardRenderState state) {
+
     }
 
     @Override

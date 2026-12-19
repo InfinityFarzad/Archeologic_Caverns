@@ -27,6 +27,7 @@ public class ACBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ACBlocks.DRIPSTONE_BRICK_WALL.getBlock());
         dropSelf(ACBlocks.BRAZIER.getBlock());
         dropSelf(ACBlocks.SOUL_BRAZIER.getBlock());
+        dropSelf(ACBlocks.AMBER_SPIKE.getBlock());
 
         dropSelf(ACBlocks.AVENTURINE.getBlock());
         dropSelf(ACBlocks.AVENTURINE_WALL.getBlock());

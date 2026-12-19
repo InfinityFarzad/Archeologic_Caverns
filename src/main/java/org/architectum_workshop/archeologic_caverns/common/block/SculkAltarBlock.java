@@ -35,7 +35,7 @@ public class SculkAltarBlock extends BaseEntityBlock {
 
     public SculkAltarBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState((BlockState)this.defaultBlockState().setValue(FACING, Direction.SOUTH));
+        this.registerDefaultState(this.defaultBlockState().setValue(FACING, Direction.SOUTH));
     }
 
     @Override
@@ -57,18 +57,17 @@ public class SculkAltarBlock extends BaseEntityBlock {
     protected InteractionResult useItemOn(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         SculkAltarBlockEntity entity = (SculkAltarBlockEntity) level.getBlockEntity(pos);
 
-        if (itemStack.is(Items.FLINT_AND_STEEL)) {
-            entity.triggerRitual();
-            itemStack.hurtWithoutBreaking(1, player);
-        } else {
-            if (entity.canAcceptItem() && !itemStack.isEmpty()) {
-                entity.takeItem(player, itemStack);
+        if (entity != null) {
+            if (itemStack.is(Items.FLINT_AND_STEEL)) {
+                entity.triggerRitual();
+                itemStack.hurtWithoutBreaking(1, player);
+            } else {
+                if (entity.canAcceptItem() && !itemStack.isEmpty()) {
+                    entity.takeItem(player, itemStack);
+                }
+
             }
-
         }
-
-
-
 
 
         return super.useItemOn(itemStack, state, level, pos, player, hand, hitResult);

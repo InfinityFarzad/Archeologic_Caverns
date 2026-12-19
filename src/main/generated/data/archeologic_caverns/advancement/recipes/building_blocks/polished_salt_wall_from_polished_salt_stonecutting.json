@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "archeologic_caverns:polished_salt_wall_from_polished_salt_stonecutting"
+        "recipes": "archeologic_caverns:polished_salt_wall_from_polished_salt_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

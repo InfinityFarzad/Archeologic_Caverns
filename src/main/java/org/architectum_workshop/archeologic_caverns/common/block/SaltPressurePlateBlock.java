@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.Comparator;
 import java.util.List;
@@ -24,7 +25,7 @@ public class SaltPressurePlateBlock extends PressurePlateBlock {
 
     protected int getSignalStrength(final Level level, final BlockPos pos) {
         List<LivingEntity> livingEntity = level.getEntitiesOfClass(LivingEntity.class, TOUCH_AABB.move(pos));
-        livingEntity.sort(Comparator.comparingDouble(entity -> entity.distanceToSqr(pos.getBottomCenter())));
+        livingEntity.sort(Comparator.comparingDouble(entity -> entity.distanceToSqr(Vec3.atBottomCenterOf(pos))));
         if (livingEntity.isEmpty()) {
             return 0;
         }

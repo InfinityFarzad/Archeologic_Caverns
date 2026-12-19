@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "archeologic_caverns:chiseled_dripstone"
+        "recipes": "archeologic_caverns:chiseled_dripstone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -37,6 +37,7 @@ public class ACModelProvider extends FabricModelProvider {
         blockModelGenerators.createTrivialCube(ACBlocks.POTENT_SALT.getBlock());
         blockModelGenerators.createTrivialCube(ACBlocks.AMBER_GLASS.getBlock());
         blockModelGenerators.createTrivialCube(ACBlocks.SEEPING_AVENTURINE.getBlock());
+        blockModelGenerators.createSpeleothem(ACBlocks.AMBER_SPIKE.getBlock());
 
     }
 
@@ -52,6 +53,7 @@ public class ACModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ACItems.SHINEWICH.item(), ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ACItems.CUPRIC_STEW.item(), ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ACItems.PLATE_OF_NAILS.item(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ACBlocks.AMBER_SPIKE.getItem(), ModelTemplates.FLAT_ITEM);
     }
 
 }

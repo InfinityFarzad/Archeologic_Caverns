@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "archeologic_caverns:amber"
+        "recipes": "archeologic_caverns:amber"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

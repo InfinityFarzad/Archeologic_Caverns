@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "archeologic_caverns:polished_aventurine_wall"
+        "recipes": "archeologic_caverns:polished_aventurine_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

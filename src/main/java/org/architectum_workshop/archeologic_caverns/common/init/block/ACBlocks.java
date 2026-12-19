@@ -21,8 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 
-import static net.minecraft.world.level.block.Blocks.DEEPSLATE;
-import static net.minecraft.world.level.block.Blocks.GLASS;
+import static net.minecraft.world.level.block.Blocks.*;
 
 public interface ACBlocks {
 
@@ -66,6 +65,8 @@ public interface ACBlocks {
     RegistryBlockItem CHISELED_DRIPSTONE = register("chiseled_dripstone", Block::new, BlockBehaviour.Properties.ofFullCopy(DRIPSTONE_BRICKS.getBlock()), true);
     RegistryBlockItem AMBER_BLOCK = register("amber_block", Block::new, BlockBehaviour.Properties.ofFullCopy(GLASS).lightLevel((_) -> 12), true);
     RegistryBlockItem AMBER_GLASS = register("amber_glass", Block::new, BlockBehaviour.Properties.ofFullCopy(GLASS).lightLevel((_) -> 12), true);
+    RegistryBlockItem AMBER_SPIKE = register("amber_spike", (properties) -> new AmberSpikeBlock(AMBER_GLASS.defaultBlockState(), properties), BlockBehaviour.Properties.ofFullCopy(Blocks.POINTED_DRIPSTONE).lightLevel((_) -> 12));
+
     // Calcite
 
     RegistryBlockItem POLISHED_CALCITE = register("polished_calcite", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE), true);

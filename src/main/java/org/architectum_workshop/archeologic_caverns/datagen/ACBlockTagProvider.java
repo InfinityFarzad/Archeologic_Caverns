@@ -39,6 +39,7 @@ public class ACBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 )
         ;
 
+        builder(BlockTags.SPELEOTHEMS).add(ACBlocks.AMBER_SPIKE.getBlockKey());
 
         builder(BlockTags.SLABS)
                 .add(
@@ -86,6 +87,7 @@ public class ACBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
         builder(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(
+                        ACBlocks.AMBER_SPIKE.getBlockKey(),
                         ACBlocks.POLISHED_DRIPSTONE_WALL.getBlockKey(),
                         ACBlocks.POLISHED_DRIPSTONE.getBlockKey(),
                         ACBlocks.POLISHED_DRIPSTONE_STAIRS.getBlockKey(),

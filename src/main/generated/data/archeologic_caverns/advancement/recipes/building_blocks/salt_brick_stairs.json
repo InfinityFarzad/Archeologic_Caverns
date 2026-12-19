@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "archeologic_caverns:salt_brick_stairs"
+        "recipes": "archeologic_caverns:salt_brick_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

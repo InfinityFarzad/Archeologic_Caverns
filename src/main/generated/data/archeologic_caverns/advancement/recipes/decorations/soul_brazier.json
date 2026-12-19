@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "archeologic_caverns:soul_brazier"
+        "recipes": "archeologic_caverns:soul_brazier"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

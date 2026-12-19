@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "#": "archeologic_caverns:salt_block",
     "a": "minecraft:glowstone_dust",

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "archeologic_caverns:calcite_lantern"
+        "recipes": "archeologic_caverns:calcite_lantern"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

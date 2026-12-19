@@ -27,7 +27,7 @@
 			"org.architectum_workshop.archeologic_caverns.datagen.ACDataGenerator"
 		],
 		"terrablender": [
-			"org.architectum_workshop.archeologic_caverns.common.worldgen.ACTerraBlenderInit"
+			"org.architectum_workshop.archeologic_caverns.common.init.worldgen.ACTerraBlenderInit"
 		]
 	},
 	"mixins": [

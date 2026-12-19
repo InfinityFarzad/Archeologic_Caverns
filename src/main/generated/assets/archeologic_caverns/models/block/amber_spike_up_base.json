@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/pointed_dripstone",
+  "textures": {
+    "cross": "archeologic_caverns:block/amber_spike_up_base"
+  }
+}

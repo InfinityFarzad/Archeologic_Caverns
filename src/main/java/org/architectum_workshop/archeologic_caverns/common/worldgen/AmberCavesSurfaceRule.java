@@ -2,6 +2,7 @@ package org.architectum_workshop.archeologic_caverns.common.worldgen;
 
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -13,14 +14,17 @@ import org.architectum_workshop.archeologic_caverns.common.init.worldgen.ACBiome
 import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlocks;
 
 public class AmberCavesSurfaceRule {
-    public static final ResourceKey<MaterialRule> AMBER_CAVE_SURFACE = ResourceKey.create(Registries.MATERIAL_RULE, ArcheologicCaverns.id("material_rules"));
+    public static final ResourceKey<MaterialRule> AMBER_CAVE_SURFACE = ResourceKey.create(Registries.MATERIAL_RULE, ArcheologicCaverns.id("surface"));
 
     private static final MaterialRule AVANTURINE = makeStateRule(ACBlocks.AVENTURINE.getBlock());
 
-    protected static MaterialRule makeRules(HolderGetter<Biome> biomes)
+    public static void bootstrap(BootstrapContext<MaterialRule> context)
     {
-        MaterialCondition condition = MaterialRules.waterBlockCheck(-1, 0);
+        context.register(AMBER_CAVE_SURFACE, makeRules(context.lookup(Registries.BIOME)));
+    }
 
+    public static MaterialRule makeRules(HolderGetter<Biome> biomes)
+    {
         return MaterialRules.sequence(
                 MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ACBiomes.AMBER_CAVES), AVANTURINE)
         );
