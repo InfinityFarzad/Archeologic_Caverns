@@ -72,11 +72,12 @@
       },
       "modifier": "overlay"
     },
-    "minecraft:visual/block_light_tint": "#79bece"
+    "minecraft:visual/block_light_tint": "#ce5107"
   },
   "carvers": [
     "minecraft:cave_extra_underground",
-    "minecraft:canyon"
+    "minecraft:canyon",
+    "minecraft:cave"
   ],
   "downfall": 0.5,
   "effects": {
@@ -84,9 +85,10 @@
   },
   "features": [
     [
+      "archeologic_caverns:amber_spike_placement",
+      "archeologic_caverns:amber_column_placement",
       "archeologic_caverns:deepslate_amber_placement",
-      "archeologic_caverns:aventurine_seeping_placement",
-      "minecraft:amethyst_geode"
+      "archeologic_caverns:aventurine_seeping_placement"
     ],
     [],
     [],
@@ -118,7 +120,7 @@
       "minecraft:underwater_magma"
     ],
     [
-      "archeologic_caverns:amber_placement"
+      "archeologic_caverns:amber_column_placement"
     ],
     [
       "minecraft:spring_water",

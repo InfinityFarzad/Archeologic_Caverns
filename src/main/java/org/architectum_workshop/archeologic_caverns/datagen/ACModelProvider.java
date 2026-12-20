@@ -50,9 +50,6 @@ public class ACModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ACBlocks.AVENTURINE_LANTERN.getItem(), ModelTemplates.FLAT_ITEM);
         itemModelGenerators.createFlatItemModel(ACItems.AMBER.item(), ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ACItems.ITEM_OF_TRUE_GAYNESS.item(), ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(ACItems.SHINEWICH.item(), ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(ACItems.CUPRIC_STEW.item(), ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(ACItems.PLATE_OF_NAILS.item(), ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ACBlocks.AMBER_SPIKE.getItem(), ModelTemplates.FLAT_ITEM);
     }
 

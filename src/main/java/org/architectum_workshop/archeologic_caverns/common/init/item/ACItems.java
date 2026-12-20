@@ -2,6 +2,7 @@ package org.architectum_workshop.archeologic_caverns.common.init.item;
 
 import net.akws.chiseled_lib.common.init.ChiseledLibComponents;
 import net.akws.chiseled_lib.common.item.component.ItemHighlightComponent;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -34,9 +35,19 @@ public interface ACItems {
     RegistryItem<Item> AMBER_HOOK = register("amber_hook", AmberHookItem::new, new Item.Properties().stacksTo(1).component(ChiseledLibComponents.ITEM_HIGHLIGHT, new ItemHighlightComponent(0xff9132, true)).component(DataComponents.USE_EFFECTS, new UseEffects(true, false, 20.0f)).rarity(Rarity.UNCOMMON));
     RegistryItem<Item> AMBER = register("amber", Item::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_COAL).component(ChiseledLibComponents.EMISSIVE_COMPONENT, true));
 
-    RegistryItem<Item> SHINEWICH = register("shinewich", Item::new, new Item.Properties().food(ACFoods.SHINEWICH, Consumable.builder().sound(Holder.direct(SoundEvents.SCULK_CATALYST_BREAK)).build()).component(ChiseledLibComponents.EMISSIVE_COMPONENT, true));
-    RegistryItem<Item> PLATE_OF_NAILS = register("plate_of_nails", Item::new, new Item.Properties().stacksTo(16).food(ACFoods.NAILS, Consumable.builder().sound(Holder.direct(SoundEvents.CHAIN_HIT)).build()).usingConvertsTo(Items.BOWL));
-    RegistryItem<Item> CUPRIC_STEW = register("cupric_stew", Item::new, new Item.Properties().stacksTo(16).food(ACFoods.CUPRIC, Consumable.builder().sound(Holder.direct(SoundEvents.MOSS_PLACE)).build()).usingConvertsTo(Items.BOWL));
+    RegistryItem<Item> SHINEWICH = registerCompatItem("shinewich", Item::new, new Item.Properties().food(ACFoods.SHINEWICH, Consumable.builder().sound(Holder.direct(SoundEvents.SCULK_CATALYST_BREAK)).build()).component(ChiseledLibComponents.EMISSIVE_COMPONENT, true), "farmers_delight");
+    RegistryItem<Item> PLATE_OF_NAILS = registerCompatItem("plate_of_nails", Item::new, new Item.Properties().stacksTo(16).food(ACFoods.NAILS, Consumable.builder().sound(Holder.direct(SoundEvents.CHAIN_HIT)).build()).usingConvertsTo(Items.BOWL), "farmers_delight");
+    RegistryItem<Item> CUPRIC_STEW = registerCompatItem("cupric_stew", Item::new, new Item.Properties().stacksTo(16).food(ACFoods.CUPRIC, Consumable.builder().sound(Holder.direct(SoundEvents.MOSS_PLACE)).build()).usingConvertsTo(Items.BOWL), "farmers_delight");
+
+    static <T extends Item> RegistryItem<T> registerCompatItem(String name, Function<Item.Properties, T> function, Item.Properties properties, String compatModId) {
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, ArcheologicCaverns.id(name));
+        T item = function.apply(properties.setId(itemKey));
+        if (FabricLoader.getInstance().isModLoaded(compatModId)) {
+            Registry.register(BuiltInRegistries.ITEM, itemKey, item);
+            TRANSLATED_ITEMS.add(item);
+        }
+        return new RegistryItem<>(item, itemKey);
+    }
 
     static <T extends Item> RegistryItem<T> register(String name, Function<Item.Properties, T> function, Item.Properties properties) {
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, ArcheologicCaverns.id(name));

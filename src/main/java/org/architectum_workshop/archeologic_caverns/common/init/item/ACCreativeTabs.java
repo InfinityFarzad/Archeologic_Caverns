@@ -1,6 +1,7 @@
 package org.architectum_workshop.archeologic_caverns.common.init.item;
 
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -27,9 +28,12 @@ public interface ACCreativeTabs {
                 output.accept(ACItems.CLEAVER.item());
                 output.accept(ACItems.AMBER_HOOK.item());
                 output.accept(ACItems.AMBER.item());
-                output.accept(ACItems.SHINEWICH.item());
-                output.accept(ACItems.CUPRIC_STEW.item());
-                output.accept(ACItems.PLATE_OF_NAILS.item());
+
+                if (FabricLoader.getInstance().isModLoaded("famers_delight")) {
+                    output.accept(ACItems.SHINEWICH.item());
+                    output.accept(ACItems.CUPRIC_STEW.item());
+                    output.accept(ACItems.PLATE_OF_NAILS.item());
+                }
 
             })
             .icon(() -> new ItemStack(ACItems.AMBER.item()))

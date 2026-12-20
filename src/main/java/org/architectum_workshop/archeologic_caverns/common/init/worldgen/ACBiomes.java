@@ -4,10 +4,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BiomeDefaultFeatures;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.Carvers;
-import net.minecraft.data.worldgen.features.CaveFeatures;
 import net.minecraft.data.worldgen.placement.CavePlacements;
-import net.minecraft.data.worldgen.placement.MiscOverworldPlacements;
-import net.minecraft.data.worldgen.placement.OrePlacements;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.attribute.EnvironmentAttributeMap;
 import net.minecraft.world.attribute.EnvironmentAttributes;
@@ -28,7 +25,7 @@ public interface ACBiomes {
         public void modify(Biome.BiomeBuilder builder) {
             builder.downfall(0.5f).temperature(0.5f);
             builder.hasPrecipitation(true);
-            builder.putAttributes(EnvironmentAttributeMap.builder().set(EnvironmentAttributes.BLOCK_LIGHT_TINT, new Vector3f(135, 66, 50)));
+            builder.putAttributes(EnvironmentAttributeMap.builder().set(EnvironmentAttributes.BLOCK_LIGHT_TINT, new Vector3f(0.81f, 0.32f, 0.03f)));
         }
 
         @Override
@@ -39,11 +36,9 @@ public interface ACBiomes {
 
         @Override
         public void generationSettings(BiomeGenerationSettings.Builder builder) {
-            builder.addCarver(Carvers.CAVE_EXTRA_UNDERGROUND).addCarver(Carvers.CANYON);
-            builder.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, ACPlacedFeatures.AMBER_COLUMN_PLACED_FEATURE);
-            builder.addFeature(GenerationStep.Decoration.RAW_GENERATION, ACPlacedFeatures.AMBER_CAVE_DEEPSLATE_BLOB);
-            builder.addFeature(GenerationStep.Decoration.RAW_GENERATION, ACPlacedFeatures.AMBER_CAVE_SEEPING_AVENTURINE_BLOB);
-            builder.addFeature(GenerationStep.Decoration.RAW_GENERATION, CavePlacements.AMETHYST_GEODE);
+            addFeatures(builder, GenerationStep.Decoration.RAW_GENERATION, ACPlacedFeatures.AMBER_SPIKE_PLACEMENT, ACPlacedFeatures.AMBER_COLUMN_PLACEMENT, ACPlacedFeatures.AMBER_CAVE_DEEPSLATE_BLOB_PLACEMENT, ACPlacedFeatures.AMBER_CAVE_SEEPING_AVENTURINE_BLOB_PLACEMENT);
+            builder.addCarver(Carvers.CAVE_EXTRA_UNDERGROUND).addCarver(Carvers.CANYON).addCarver(Carvers.CAVE);
+            builder.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, ACPlacedFeatures.AMBER_COLUMN_PLACEMENT);
             builder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, CavePlacements.GLOW_LICHEN);
             BiomeDefaultFeatures.addDefaultOres(builder);
             BiomeDefaultFeatures.addFossilDecoration(builder);

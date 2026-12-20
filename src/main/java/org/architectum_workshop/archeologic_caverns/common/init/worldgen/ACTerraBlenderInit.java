@@ -1,6 +1,5 @@
 package org.architectum_workshop.archeologic_caverns.common.init.worldgen;
 
-import net.minecraft.core.registries.Registries;
 import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
 import org.architectum_workshop.archeologic_caverns.common.worldgen.AmberCavesSurfaceRule;
 import org.architectum_workshop.archeologic_caverns.common.worldgen.CaveRegions;

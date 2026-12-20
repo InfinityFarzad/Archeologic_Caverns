@@ -1,13 +1,6 @@
 {
-  "feature": "archeologic_caverns:amber_column",
+  "feature": "archeologic_caverns:amber_spike",
   "placement": [
-    {
-      "type": "minecraft:in_square"
-    },
-    {
-      "type": "minecraft:rarity_filter",
-      "chance": 1
-    },
     {
       "type": "minecraft:count",
       "count": {
@@ -15,6 +8,13 @@
         "max_inclusive": 50,
         "min_inclusive": 20
       }
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 1
     },
     {
       "type": "minecraft:height_range",
