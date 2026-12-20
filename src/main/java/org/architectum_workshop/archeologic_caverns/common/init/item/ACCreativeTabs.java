@@ -29,11 +29,10 @@ public interface ACCreativeTabs {
                 output.accept(ACItems.AMBER_HOOK.item());
                 output.accept(ACItems.AMBER.item());
 
-                if (FabricLoader.getInstance().isModLoaded("famers_delight")) {
-                    output.accept(ACItems.SHINEWICH.item());
-                    output.accept(ACItems.CUPRIC_STEW.item());
-                    output.accept(ACItems.PLATE_OF_NAILS.item());
-                }
+                output.accept(ACItems.SHINEWICH.item());
+                output.accept(ACItems.CUPRIC_STEW.item());
+                output.accept(ACItems.PLATE_OF_NAILS.item());
+
 
             })
             .icon(() -> new ItemStack(ACItems.AMBER.item()))
