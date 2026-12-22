@@ -19,6 +19,29 @@ import org.joml.Vector3f;
 
 public interface ACBiomes {
     ResourceKey<Biome> AMBER_CAVES = register("amber_caves");
+    //ResourceKey<Biome> ASHEN_CAVES = register("ashern_caves");
+
+    BiomeTemplate ASHEN_CAVES_BIOME = new BiomeTemplate() {
+        @Override
+        public void modify(Biome.BiomeBuilder builder) {
+
+        }
+
+        @Override
+        public void mobSpawns(MobSpawnSettings.Builder builder) {
+
+        }
+
+        @Override
+        public void generationSettings(BiomeGenerationSettings.Builder builder) {
+
+        }
+
+        @Override
+        public void specialEffects(BiomeSpecialEffects.Builder builder) {
+
+        }
+    };
 
     BiomeTemplate AMBER_CAVES_BIOME = new BiomeTemplate() {
         @Override
@@ -36,11 +59,12 @@ public interface ACBiomes {
 
         @Override
         public void generationSettings(BiomeGenerationSettings.Builder builder) {
-            addFeatures(builder, GenerationStep.Decoration.RAW_GENERATION, ACPlacedFeatures.AMBER_SPIKE_PLACEMENT, ACPlacedFeatures.AMBER_COLUMN_PLACEMENT, ACPlacedFeatures.AMBER_CAVE_DEEPSLATE_BLOB_PLACEMENT, ACPlacedFeatures.AMBER_CAVE_SEEPING_AVENTURINE_BLOB_PLACEMENT);
             builder.addCarver(Carvers.CAVE_EXTRA_UNDERGROUND).addCarver(Carvers.CANYON).addCarver(Carvers.CAVE);
-            builder.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, ACPlacedFeatures.AMBER_COLUMN_PLACEMENT);
             builder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, CavePlacements.GLOW_LICHEN);
             BiomeDefaultFeatures.addDefaultOres(builder);
+            addFeatures(builder, GenerationStep.Decoration.RAW_GENERATION, ACPlacedFeatures.AMBER_SPIKE_PLACEMENT, ACPlacedFeatures.AMBER_COLUMN_PLACEMENT);
+            addFeatures(builder, GenerationStep.Decoration.UNDERGROUND_DECORATION, ACPlacedFeatures.AMBER_SPIKE_PLACEMENT, ACPlacedFeatures.AMBER_COLUMN_PLACEMENT);
+            addFeatures(builder, GenerationStep.Decoration.LOCAL_MODIFICATIONS, ACPlacedFeatures.AMBER_CAVE_DEEPSLATE_BLOB_PLACEMENT, ACPlacedFeatures.AMBER_CAVE_SEEPING_AVENTURINE_BLOB_PLACEMENT);
             BiomeDefaultFeatures.addFossilDecoration(builder);
             BiomeDefaultFeatures.addDefaultMushrooms(builder);
             BiomeDefaultFeatures.addDefaultMonsterRoom(builder);

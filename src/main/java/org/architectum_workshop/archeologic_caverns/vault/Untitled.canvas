@@ -1,0 +1,9 @@
+{
+	"nodes":[
+		{"id":"6de1a92936abc636","type":"file","file":"Items/Amethyst Axe.md","x":0,"y":0,"width":400,"height":400},
+		{"id":"0509f9c7a3f8bc85","x":-480,"y":-240,"width":250,"height":60,"type":"text","text":"# Artifacts"}
+	],
+	"edges":[
+		{"id":"0c11d07c5e8bb9a3","fromNode":"0509f9c7a3f8bc85","fromSide":"bottom","toNode":"6de1a92936abc636","toSide":"top"}
+	]
+}

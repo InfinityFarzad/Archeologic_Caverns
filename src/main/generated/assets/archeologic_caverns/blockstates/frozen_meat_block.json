@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "archeologic_caverns:block/frozen_meat_block",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "archeologic_caverns:block/frozen_meat_block"
+    },
+    "axis=z": {
+      "model": "archeologic_caverns:block/frozen_meat_block",
+      "x": 90
+    }
+  }
+}

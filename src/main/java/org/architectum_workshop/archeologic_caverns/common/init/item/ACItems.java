@@ -10,6 +10,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
@@ -17,6 +19,7 @@ import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.UseEffects;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
+import org.architectum_workshop.archeologic_caverns.common.block.MeatBlock;
 import org.architectum_workshop.archeologic_caverns.common.item.*;
 import org.architectum_workshop.archeologic_caverns.common.util.id.RegistryItem;
 
@@ -38,6 +41,7 @@ public interface ACItems {
     RegistryItem<Item> SHINEWICH = register("shinewich", Item::new, new Item.Properties().food(ACFoods.SHINEWICH, Consumable.builder().sound(Holder.direct(SoundEvents.SCULK_CATALYST_BREAK)).build()).component(ChiseledLibComponents.EMISSIVE_COMPONENT, true));
     RegistryItem<Item> PLATE_OF_NAILS = register("plate_of_nails", Item::new, new Item.Properties().stacksTo(16).food(ACFoods.NAILS, Consumable.builder().sound(Holder.direct(SoundEvents.CHAIN_HIT)).build()).usingConvertsTo(Items.BOWL));
     RegistryItem<Item> CUPRIC_STEW = register("cupric_stew", Item::new, new Item.Properties().stacksTo(16).food(ACFoods.CUPRIC, Consumable.builder().sound(Holder.direct(SoundEvents.MOSS_PLACE)).build()).usingConvertsTo(Items.BOWL));
+    RegistryItem<Item> MYSTERY_MEAT = register("mystery_meat", Item::new, new Item.Properties().food(Foods.BEEF));
 
     static <T extends Item> RegistryItem<T> register(String name, Function<Item.Properties, T> function, Item.Properties properties) {
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, ArcheologicCaverns.id(name));

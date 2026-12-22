@@ -13,6 +13,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
 import org.architectum_workshop.archeologic_caverns.common.block.*;
+import org.architectum_workshop.archeologic_caverns.common.init.item.ACComponents;
 import org.architectum_workshop.archeologic_caverns.common.util.id.RegistryBlock;
 import org.architectum_workshop.archeologic_caverns.common.util.id.RegistryBlockItem;
 import org.architectum_workshop.archeologic_caverns.common.util.id.RegistryItem;
@@ -130,6 +131,10 @@ public interface ACBlocks {
     RegistryBlockItem POTENT_SALT = register("potent_salt", PotentSaltBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).sound(SoundType.CALCITE));
 
     RegistryBlockItem SALT_PRESSURE_PLATE = register("salt_pressure_plate", SaltPressurePlateBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_PRESSURE_PLATE).sound(SoundType.CALCITE));
+
+    RegistryBlockItem MEAT_BLOCK = register("meat_block", MeatBlock::new, BlockBehaviour.Properties.of().noOcclusion().strength(0.3f, 0).sound(SoundType.WET_SPONGE), true);
+    RegistryBlockItem FROZEN_MEAT_BLOCK = register("frozen_meat_block", RotatedPillarBlock::new, BlockBehaviour.Properties.ofFullCopy(MEAT_BLOCK.getBlock()).strength(0.5f, 1).sound(SoundType.FROGLIGHT));
+
     RegistryBlockItem ALTAR = register("altar", SculkAltarBlock::new, BlockBehaviour.Properties.of());
     // October 8, 2026 - 6:08 PM, "are you working on the goon cave mod? -juko_lul"
 

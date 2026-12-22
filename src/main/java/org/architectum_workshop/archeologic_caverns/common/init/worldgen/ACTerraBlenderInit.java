@@ -10,7 +10,7 @@ import terrablender.api.TerraBlenderApi;
 public class ACTerraBlenderInit implements TerraBlenderApi {
     @Override
     public void onTerraBlenderInitialized() {
-        Regions.register(new CaveRegions(2));
+        Regions.register(new CaveRegions(8));
         MaterialRuleManager.addRules(MaterialRuleManager.RuleCategory.OVERWORLD, ArcheologicCaverns.MOD_ID, AmberCavesSurfaceRule.AMBER_CAVE_SURFACE);
     }
 }

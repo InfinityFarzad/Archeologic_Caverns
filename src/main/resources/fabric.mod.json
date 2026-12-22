@@ -3,11 +3,13 @@
 	"id": "archeologic_caverns",
 	"version": "${version}",
 	"name": "Archeologic Caverns",
-	"description": "A mod expanding upon caves and archeology",
+	"description": "A mod expanding upon caves",
 	"authors": [
 		"InfinityFarzad",
 		"Juko_lul",
-		"Mongocat"
+		"Mongocat",
+		"Deovvv",
+		"starlikestylus"
 	],
 	"contact": {
 		"homepage": "https://modrinth.com/project/archeologic-caverns",

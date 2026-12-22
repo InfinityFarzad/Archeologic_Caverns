@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "axis=x,meat_stage=0": {
+      "model": "archeologic_caverns:block/meat_block_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,meat_stage=0": {
+      "model": "archeologic_caverns:block/meat_block_0"
+    },
+    "axis=z,meat_stage=0": {
+      "model": "archeologic_caverns:block/meat_block_0",
+      "x": 90
+    },
+    "axis=x,meat_stage=1": {
+      "model": "archeologic_caverns:block/meat_block_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,meat_stage=1": {
+      "model": "archeologic_caverns:block/meat_block_1"
+    },
+    "axis=z,meat_stage=1": {
+      "model": "archeologic_caverns:block/meat_block_1",
+      "x": 90
+    },
+    "axis=x,meat_stage=2": {
+      "model": "archeologic_caverns:block/meat_block_2",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,meat_stage=2": {
+      "model": "archeologic_caverns:block/meat_block_2"
+    },
+    "axis=z,meat_stage=2": {
+      "model": "archeologic_caverns:block/meat_block_2",
+      "x": 90
+    },
+    "axis=x,meat_stage=3": {
+      "model": "archeologic_caverns:block/meat_block_3",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,meat_stage=3": {
+      "model": "archeologic_caverns:block/meat_block_3"
+    },
+    "axis=z,meat_stage=3": {
+      "model": "archeologic_caverns:block/meat_block_3",
+      "x": 90
+    },
+    "axis=x,meat_stage=4": {
+      "model": "archeologic_caverns:block/meat_block_4",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,meat_stage=4": {
+      "model": "archeologic_caverns:block/meat_block_4"
+    },
+    "axis=z,meat_stage=4": {
+      "model": "archeologic_caverns:block/meat_block_4",
+      "x": 90
+    }
+  }
+}

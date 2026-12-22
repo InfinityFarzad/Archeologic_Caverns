@@ -28,9 +28,9 @@ public class ACLanguageProvider extends FabricLanguageProvider {
 
         translationBuilder.add("painting.archeologic_caverns.friend_shrub.author", "mongocat");
         translationBuilder.add("painting.archeologic_caverns.friend_shrub.title", "Friend Shrub");
-
-        translationBuilder.addCreativeModeTab(ACCreativeTabs.BLOCKS_CREATIVE_TAB_KEY, "Cavern Blocks");
-        translationBuilder.addCreativeModeTab(ACCreativeTabs.ITEM_CREATIVE_TAB_KEY, "Cavern Items");
+        translationBuilder.add("biome.archeologic_caverns.amber_caves", "Amber Caves");
+        translationBuilder.addCreativeModeTab(ACCreativeTabs.GENERAL_CREATIVE_TAB_KEY, "Archeologic Caverns");
+        translationBuilder.addCreativeModeTab(ACCreativeTabs.BLOCKSET_CREATIVE_TAB_KEY, "Archeologic Caverns Blocksets");
         translationBuilder.add("death.attack.inSalt", "%1$s had too much salt in the wounds");
         translationBuilder.add("registryItem.archeologic_caverns.cleaver_bonus", " -Increases Item Harvest");
         translationBuilder.add("tooltip.archeologic_caverns.cleaver_drop_bonus", "+300% Item Drops");

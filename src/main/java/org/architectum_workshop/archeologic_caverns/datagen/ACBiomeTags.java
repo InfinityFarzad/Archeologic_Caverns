@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.biome.Biome;
 import org.architectum_workshop.archeologic_caverns.common.init.worldgen.ACBiomes;
 
@@ -19,7 +20,6 @@ public class ACBiomeTags extends FabricTagsProvider<Biome> {
     @Override
     protected void addTags(HolderLookup.Provider registries) {
         builder(ConventionalBiomeTags.IS_CAVE).addOptional(ACBiomes.AMBER_CAVES);
-        builder(ConventionalBiomeTags.IS_UNDERGROUND).addOptional(ACBiomes.AMBER_CAVES);
-        builder(ConventionalBiomeTags.IS_OVERWORLD).addOptional(ACBiomes.AMBER_CAVES);
+        builder(BiomeTags.IS_OVERWORLD).addOptional(ACBiomes.AMBER_CAVES);
     }
 }

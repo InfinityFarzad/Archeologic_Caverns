@@ -39,6 +39,14 @@ processResources {
 	}
 }
 
+loom {
+	runs {
+		client {
+			programArguments.addAll("--uuid=5fc814d8-e485-4977-be1f-e1bb028c1929", "--username=InfinityFarzad")
+		}
+	}
+}
+
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
 }

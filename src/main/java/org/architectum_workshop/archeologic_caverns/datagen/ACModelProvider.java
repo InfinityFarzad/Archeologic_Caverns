@@ -4,8 +4,13 @@ import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.data.models.model.ModelTemplates;
-import net.minecraft.client.data.models.model.TexturedModel;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.model.*;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.world.level.block.Block;
+import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
 import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlocks;
 import org.architectum_workshop.archeologic_caverns.common.init.item.ACItems;
 
@@ -38,7 +43,7 @@ public class ACModelProvider extends FabricModelProvider {
         blockModelGenerators.createTrivialCube(ACBlocks.AMBER_GLASS.getBlock());
         blockModelGenerators.createTrivialCube(ACBlocks.SEEPING_AVENTURINE.getBlock());
         blockModelGenerators.createSpeleothem(ACBlocks.AMBER_SPIKE.getBlock());
-
+        blockModelGenerators.createAxisAlignedPillarBlock(ACBlocks.FROZEN_MEAT_BLOCK.getBlock(), TexturedModel.COLUMN);
     }
 
     @Override
@@ -51,6 +56,8 @@ public class ACModelProvider extends FabricModelProvider {
         itemModelGenerators.createFlatItemModel(ACItems.AMBER.item(), ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ACItems.ITEM_OF_TRUE_GAYNESS.item(), ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ACBlocks.AMBER_SPIKE.getItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ACItems.MYSTERY_MEAT.item(), ModelTemplates.FLAT_ITEM);
     }
+
 
 }

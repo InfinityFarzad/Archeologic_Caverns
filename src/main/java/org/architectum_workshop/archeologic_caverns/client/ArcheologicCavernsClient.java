@@ -7,9 +7,14 @@ import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.item.ItemTintSources;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.Level;
 import org.architectum_workshop.archeologic_caverns.client.init.ACParticles;
 import org.architectum_workshop.archeologic_caverns.client.particle.BloodParticle;
 import org.architectum_workshop.archeologic_caverns.client.render.entity.AxeShardEntityRenderer;
@@ -20,10 +25,42 @@ import org.architectum_workshop.archeologic_caverns.common.init.entity.ACEntitie
 import org.architectum_workshop.archeologic_caverns.common.item.CleaverItem;
 import org.architectum_workshop.archeologic_caverns.common.item.impl.ArtifactTooltipImpl;
 
+import java.util.Comparator;
+import java.util.List;
+
 public class ArcheologicCavernsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ItemTooltipCallback.EVENT.register((stack, _, _, list) -> {
+
+            // tag viewer by powercyphe
+            /*Level level = Minecraft.getInstance().level;
+            Font font = Minecraft.getInstance().font;
+
+            if (level != null) {
+                List<Identifier> tags = level.registryAccess().lookupOrThrow(Registries.ITEM).getTags()
+                        .filter(stack::is).map(tag -> tag.key().location())
+                        .sorted(Comparator.comparingInt(tag -> font.width(tag.getNamespace())))
+                        .toList();
+
+                if (!tags.isEmpty()) {
+                    int size = font.width(tags.getLast().getNamespace());
+
+                    for (Identifier tag : tags) {
+                        var namespace = tag.getNamespace();
+                        var path = tag.getPath();
+
+                        list.add(
+                                Component.literal(namespace).withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY))
+                                        .append(Component.literal("\u200C".repeat(Math.max(0, size - font.width(namespace)))).withStyle(ChatFormatting.BOLD))
+                                        .append(Component.literal(" : ").withStyle(ChatFormatting.DARK_GRAY))
+                                        .append(Component.literal(path).withStyle(ChatFormatting.WHITE))
+                        );
+                    }
+                }
+
+            }*/
+
             if (stack.getItem() instanceof CleaverItem) {
                 list.add((int) ((long) list.size() -2), Component.translatable("tooltip.archeologic_caverns.cleaver_drop_bonus").withStyle(ChatFormatting.BLUE));
             }

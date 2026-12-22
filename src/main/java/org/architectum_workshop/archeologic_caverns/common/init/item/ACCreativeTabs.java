@@ -1,7 +1,6 @@
 package org.architectum_workshop.archeologic_caverns.common.init.item;
 
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -14,22 +13,26 @@ import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
 import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlocks;
 
 public interface ACCreativeTabs {
+    ResourceKey<CreativeModeTab> GENERAL_CREATIVE_TAB_KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), ArcheologicCaverns.id("ac_general"));
+    ResourceKey<CreativeModeTab> BLOCKSET_CREATIVE_TAB_KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), ArcheologicCaverns.id("ac_blocksets"));
 
-    ResourceKey<CreativeModeTab> ITEM_CREATIVE_TAB_KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), ArcheologicCaverns.id("ac_blocks"));
-    ResourceKey<CreativeModeTab> BLOCKS_CREATIVE_TAB_KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), ArcheologicCaverns.id("ac_items"));
 
-
-    CreativeModeTab ITEM_CREATIVE_TAB = FabricCreativeModeTab.builder()
+    CreativeModeTab GENERAL_CREATIVE_TAB = FabricCreativeModeTab.builder()
             .title(Component.translatable("creative_tab.archeologic_caverns.items_tab"))
             .displayItems((_, output) -> {
                 output.accept(ACItems.ITEM_OF_TRUE_GAYNESS.item());
-                output.accept(ACItems.DRIPSTONE_DRILL.item());
-                output.accept(ACItems.AMETHYST_GREATAXE.item());
                 output.accept(ACItems.CLEAVER.item());
-                output.accept(ACItems.AMBER_HOOK.item());
+                output.accept(ACBlocks.AMBER_GLASS.getBlock());
+                output.accept(ACBlocks.AMBER_BLOCK.getBlock());
                 output.accept(ACItems.AMBER.item());
-
+                output.accept(ACBlocks.AMBER_SPIKE.getBlock());
                 output.accept(ACItems.SHINEWICH.item());
+                output.accept(ACBlocks.FROZEN_MEAT_BLOCK.getBlock());
+                output.accept(ACBlocks.MEAT_BLOCK.getBlock());
+                output.accept(ACItems.MYSTERY_MEAT.item());
+                output.accept(ACBlocks.BRAZIER.getBlock());
+                output.accept(ACBlocks.SOUL_BRAZIER.getBlock());
+                output.accept(ACBlocks.ALTAR.getBlock());
                 output.accept(ACItems.CUPRIC_STEW.item());
                 output.accept(ACItems.PLATE_OF_NAILS.item());
 
@@ -38,7 +41,7 @@ public interface ACCreativeTabs {
             .icon(() -> new ItemStack(ACItems.AMBER.item()))
             .build();
 
-    CreativeModeTab BLOCKS_CREATIVE_TAB = FabricCreativeModeTab.builder()
+    CreativeModeTab BLOCKSET_CREATIVE_TAB = FabricCreativeModeTab.builder()
             .title(Component.translatable("creative_tab.archeologic_caverns.blocks_tab"))
             .displayItems((_, output) -> {
                 output.accept(ACBlocks.DRIPSTONE_BRICKS.getBlock());
@@ -106,6 +109,7 @@ public interface ACCreativeTabs {
                 output.accept(ACBlocks.DEEPSLATE_PILLAR.getBlock());
                 output.accept(ACBlocks.DEEPSLATE_LANTERN.getBlock());
                 output.accept(Blocks.DEEPSLATE);
+                output.accept(ACBlocks.WEATHERED_DEEPSLATE.getBlock());
 
                 output.accept(ACBlocks.AVENTURINE.getBlock());
                 output.accept(ACBlocks.SEEPING_AVENTURINE.getBlock());
@@ -142,21 +146,15 @@ public interface ACCreativeTabs {
                 output.accept(ACBlocks.SALT_PRESSURE_PLATE.getBlock());
                 output.accept(ACBlocks.POTENT_SALT.getBlock());
 
-                output.accept(ACBlocks.AMBER_BLOCK.getBlock());
-                output.accept(ACBlocks.AMBER_GLASS.getBlock());
 
-
-                output.accept(ACBlocks.BRAZIER.getBlock());
-                output.accept(ACBlocks.SOUL_BRAZIER.getBlock());
-                output.accept(ACBlocks.ALTAR.getBlock());
 
             })
             .icon(() -> new ItemStack(ACBlocks.CHISELED_DRIPSTONE.getBlock()))
             .build();
 
     static void init() {
-        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, BLOCKS_CREATIVE_TAB_KEY, BLOCKS_CREATIVE_TAB);
-        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ITEM_CREATIVE_TAB_KEY, ITEM_CREATIVE_TAB);
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, GENERAL_CREATIVE_TAB_KEY, GENERAL_CREATIVE_TAB);
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, BLOCKSET_CREATIVE_TAB_KEY, BLOCKSET_CREATIVE_TAB);
     }
 
 }
