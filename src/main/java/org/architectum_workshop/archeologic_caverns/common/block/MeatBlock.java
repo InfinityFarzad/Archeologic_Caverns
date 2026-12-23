@@ -88,7 +88,7 @@ public class MeatBlock extends RotatedPillarBlock {
                 server.addFreshEntity(entity);
                 server.setBlockAndUpdate(pos, gonnaBreak ? Blocks.AIR.defaultBlockState() : state.setValue(MEAT_STAGE, stage + 1));
             }
-            level.playSound(null, pos, SoundEvents.WET_SPONGE_PLACE, SoundSource.BLOCKS);
+            level.playSound(null, pos, gonnaBreak ? SoundEvents.BONE_BLOCK_BREAK : SoundEvents.WET_SPONGE_PLACE, SoundSource.BLOCKS);
             player.swing(hand, SwingAnimation.DEFAULT, true);
         }
         return super.useItemOn(itemStack, state, level, pos, player, hand, hitResult);
