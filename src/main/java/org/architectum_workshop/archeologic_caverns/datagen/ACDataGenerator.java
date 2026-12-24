@@ -11,7 +11,7 @@ import org.architectum_workshop.archeologic_caverns.common.init.entity.ACDamageT
 import org.architectum_workshop.archeologic_caverns.common.init.worldgen.ACBiomes;
 import org.architectum_workshop.archeologic_caverns.common.init.worldgen.ACFeatures;
 import org.architectum_workshop.archeologic_caverns.common.init.worldgen.ACPlacedFeatures;
-import org.architectum_workshop.archeologic_caverns.common.worldgen.terra.AmberCavesSurfaceRule;
+import org.architectum_workshop.archeologic_caverns.common.worldgen.terra.CaveSurfaceRules;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -36,7 +36,7 @@ public class ACDataGenerator implements DataGeneratorEntrypoint {
         registryBuilder.add(Registries.DAMAGE_TYPE, ACDamageTypes::bootstrap);
         registryBuilder.add(Registries.FEATURE, ACFeatures::bootstrap);
         registryBuilder.add(Registries.PLACED_FEATURE, ACPlacedFeatures::bootstrap);
-        registryBuilder.add(Registries.MATERIAL_RULE, AmberCavesSurfaceRule::bootstrap);
+        registryBuilder.add(Registries.MATERIAL_RULE, CaveSurfaceRules::bootstrap);
     }
 
     public static class ACDynamicRegistries extends FabricDynamicRegistryProvider {

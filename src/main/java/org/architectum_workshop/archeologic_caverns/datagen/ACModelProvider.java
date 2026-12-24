@@ -4,13 +4,8 @@ import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.data.models.MultiVariant;
-import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
-import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
-import net.minecraft.client.data.models.model.*;
-import net.minecraft.client.resources.model.sprite.Material;
-import net.minecraft.world.level.block.Block;
-import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
+import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TexturedModel;
 import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlocks;
 import org.architectum_workshop.archeologic_caverns.common.init.item.ACItems;
 

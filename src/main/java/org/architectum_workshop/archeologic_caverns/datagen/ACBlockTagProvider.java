@@ -6,8 +6,8 @@ import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.tags.BlockTags;
-import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlocks;
 import org.architectum_workshop.archeologic_caverns.common.init.ACTags;
+import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlocks;
 
 import java.util.concurrent.CompletableFuture;
 

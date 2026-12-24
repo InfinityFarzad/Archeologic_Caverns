@@ -11,15 +11,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.StrictJsonParser;
-import net.minecraft.world.item.ItemStack;
 import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
 
 import java.io.IOException;
 import java.io.Reader;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class ItemWorthReloadListener extends SimpleReloadListener<HashMap<Identifier, Double>> {

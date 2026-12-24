@@ -24,8 +24,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import org.architectum_workshop.archeologic_caverns.common.entity.AxeShardEntity;
-import org.architectum_workshop.archeologic_caverns.common.init.item.ACComponents;
 import org.architectum_workshop.archeologic_caverns.common.init.ACTags;
+import org.architectum_workshop.archeologic_caverns.common.init.item.ACComponents;
 import org.architectum_workshop.archeologic_caverns.common.item.impl.ArtifactTooltipImpl;
 import org.jetbrains.annotations.Nullable;
 

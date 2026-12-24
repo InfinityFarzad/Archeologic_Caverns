@@ -10,12 +10,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.material.MaterialRules;
 import net.minecraft.world.level.levelgen.material.condition.MaterialCondition;
 import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
-import net.minecraft.world.level.levelgen.placement.CaveSurface;
 import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
-import org.architectum_workshop.archeologic_caverns.common.init.worldgen.ACBiomes;
 import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlocks;
+import org.architectum_workshop.archeologic_caverns.common.init.worldgen.ACBiomes;
 
-public class AmberCavesSurfaceRule {
+public class CaveSurfaceRules {
     public static final ResourceKey<MaterialRule> ARCHEOLOGIC_SURFACE = ResourceKey.create(Registries.MATERIAL_RULE, ArcheologicCaverns.id("surface"));
 
     private static final MaterialRule AVANTURINE = makeStateRule(ACBlocks.AVENTURINE.getBlock());
@@ -28,7 +27,7 @@ public class AmberCavesSurfaceRule {
 
     public static MaterialRule makeRules(HolderGetter<Biome> biomes, HolderGetter<MaterialCondition> conditions)
     {
-        MaterialCondition onFloor = (MaterialCondition) conditions.getOrThrow(VanillaMaterialConditions.ON_FLOOR);
+        MaterialCondition onFloor = MaterialRules.getCondition(conditions, VanillaMaterialConditions.ON_FLOOR);
         return MaterialRules.sequence(
                 MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ACBiomes.AMBER_CAVES), AVANTURINE),
                 MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ACBiomes.ASHEN_CAVES), MaterialRules.ifTrue(onFloor, WEATHERED_DEEPSLATE))

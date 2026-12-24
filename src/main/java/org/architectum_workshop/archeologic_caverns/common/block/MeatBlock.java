@@ -1,14 +1,10 @@
 package org.architectum_workshop.archeologic_caverns.common.block;
 
-import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -34,10 +30,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.architectum_workshop.archeologic_caverns.common.init.ACTags;
-import org.architectum_workshop.archeologic_caverns.common.init.item.ACComponents;
 import org.architectum_workshop.archeologic_caverns.common.init.item.ACItems;
-
-import java.util.Map;
 
 
 public class MeatBlock extends RotatedPillarBlock {

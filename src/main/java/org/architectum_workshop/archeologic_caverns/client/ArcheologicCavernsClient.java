@@ -7,14 +7,9 @@ import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.item.ItemTintSources;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Style;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.Level;
 import org.architectum_workshop.archeologic_caverns.client.init.ACParticles;
 import org.architectum_workshop.archeologic_caverns.client.particle.BloodParticle;
 import org.architectum_workshop.archeologic_caverns.client.render.entity.AxeShardEntityRenderer;
@@ -24,9 +19,6 @@ import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
 import org.architectum_workshop.archeologic_caverns.common.init.entity.ACEntities;
 import org.architectum_workshop.archeologic_caverns.common.item.CleaverItem;
 import org.architectum_workshop.archeologic_caverns.common.item.impl.ArtifactTooltipImpl;
-
-import java.util.Comparator;
-import java.util.List;
 
 public class ArcheologicCavernsClient implements ClientModInitializer {
     @Override

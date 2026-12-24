@@ -1,11 +1,14 @@
 package org.architectum_workshop.archeologic_caverns.common.init.worldgen;
 
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BiomeDefaultFeatures;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.Carvers;
 import net.minecraft.data.worldgen.placement.CavePlacements;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.attribute.AmbientParticle;
 import net.minecraft.world.attribute.EnvironmentAttributeMap;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.level.biome.Biome;
@@ -17,6 +20,8 @@ import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
 import org.architectum_workshop.archeologic_caverns.common.util.BiomeTemplate;
 import org.joml.Vector3f;
 
+import java.util.List;
+
 public interface ACBiomes {
     ResourceKey<Biome> AMBER_CAVES = register("amber_caves");
     ResourceKey<Biome> ASHEN_CAVES = register("ashen_caves");
@@ -26,7 +31,7 @@ public interface ACBiomes {
         public void modify(Biome.BiomeBuilder builder) {
             builder.downfall(0.5f).temperature(0.5f);
             builder.hasPrecipitation(true);
-
+            builder.putAttributes(EnvironmentAttributeMap.builder().set(EnvironmentAttributes.FOG_COLOR, new Vector3f(0, 0, 0)).set(EnvironmentAttributes.FOG_END_DISTANCE, 5f).set(EnvironmentAttributes.FOG_START_DISTANCE, 2f).set(EnvironmentAttributes.AMBIENT_PARTICLES, List.of(new AmbientParticle(ParticleTypes.WHITE_ASH, 0.11f))).build());
         }
 
         @Override
@@ -38,6 +43,7 @@ public interface ACBiomes {
         public void generationSettings(BiomeGenerationSettings.Builder builder) {
             builder.addCarver(Carvers.CAVE_EXTRA_UNDERGROUND).addCarver(Carvers.CAVE).addCarver(Carvers.CANYON);
             builder.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, ACPlacedFeatures.GRAVEL_PILE_PLACEMENT);
+
             BiomeDefaultFeatures.addDefaultOres(builder);
             BiomeDefaultFeatures.addFossilDecoration(builder);
             BiomeDefaultFeatures.addDefaultMushrooms(builder);

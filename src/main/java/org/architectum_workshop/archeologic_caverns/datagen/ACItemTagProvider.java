@@ -6,9 +6,9 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.references.ItemIds;
 import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.ItemTags;
+import org.architectum_workshop.archeologic_caverns.common.init.ACTags;
 import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlocks;
 import org.architectum_workshop.archeologic_caverns.common.init.item.ACItems;
-import org.architectum_workshop.archeologic_caverns.common.init.ACTags;
 
 import java.util.concurrent.CompletableFuture;
 

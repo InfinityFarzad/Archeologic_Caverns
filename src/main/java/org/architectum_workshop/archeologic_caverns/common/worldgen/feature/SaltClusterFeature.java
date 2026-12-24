@@ -10,8 +10,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlocks;
 import org.architectum_workshop.archeologic_caverns.common.init.ACTags;
+import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlocks;
 
 public record SaltClusterFeature(float range) implements Feature {
     public static final MapCodec<SaltClusterFeature> CODEC = RecordCodecBuilder.mapCodec((i) -> i.group(Codec.floatRange(0.f, 1.f).fieldOf("range").forGetter(SaltClusterFeature::range)).apply(i, SaltClusterFeature::new));

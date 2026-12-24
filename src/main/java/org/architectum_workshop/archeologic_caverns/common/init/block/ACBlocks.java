@@ -13,7 +13,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
 import org.architectum_workshop.archeologic_caverns.common.block.*;
-import org.architectum_workshop.archeologic_caverns.common.init.item.ACComponents;
 import org.architectum_workshop.archeologic_caverns.common.util.id.RegistryBlock;
 import org.architectum_workshop.archeologic_caverns.common.util.id.RegistryBlockItem;
 import org.architectum_workshop.archeologic_caverns.common.util.id.RegistryItem;
@@ -22,7 +21,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 
-import static net.minecraft.world.level.block.Blocks.*;
+import static net.minecraft.world.level.block.Blocks.DEEPSLATE;
+import static net.minecraft.world.level.block.Blocks.GLASS;
 
 public interface ACBlocks {
 
@@ -109,7 +109,7 @@ public interface ACBlocks {
     RegistryBlockItem BRAZIER = register("brazier", BrazierBlock::new, BlockBehaviour.Properties.of().lightLevel(i -> i.getValue(BlockStateProperties.LIT) ? 15 : 0).strength(5).requiresCorrectToolForDrops().sound(SoundType.NETHERITE_BLOCK).noOcclusion());
     RegistryBlockItem SOUL_BRAZIER = register("soul_brazier", g -> new BrazierBlock(g, false), BlockBehaviour.Properties.ofFullCopy(BRAZIER.getBlock()));
 
-    RegistryBlockItem WEATHERED_DEEPSLATE = register("weathered_deepslate", ConnectingPillarBlock::new, BlockBehaviour.Properties.ofFullCopy(DEEPSLATE));
+    RegistryBlockItem WEATHERED_DEEPSLATE = register("weathered_deepslate", ConnectingPillarBlock::new, BlockBehaviour.Properties.ofFullCopy(DEEPSLATE).forceSolidOn());
 
     //Salt
 
