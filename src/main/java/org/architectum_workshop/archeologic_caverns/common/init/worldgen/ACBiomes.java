@@ -19,11 +19,13 @@ import org.joml.Vector3f;
 
 public interface ACBiomes {
     ResourceKey<Biome> AMBER_CAVES = register("amber_caves");
-    //ResourceKey<Biome> ASHEN_CAVES = register("ashern_caves");
+    ResourceKey<Biome> ASHEN_CAVES = register("ashen_caves");
 
     BiomeTemplate ASHEN_CAVES_BIOME = new BiomeTemplate() {
         @Override
         public void modify(Biome.BiomeBuilder builder) {
+            builder.downfall(0.5f).temperature(0.5f);
+            builder.hasPrecipitation(true);
 
         }
 
@@ -34,12 +36,18 @@ public interface ACBiomes {
 
         @Override
         public void generationSettings(BiomeGenerationSettings.Builder builder) {
-
+            builder.addCarver(Carvers.CAVE_EXTRA_UNDERGROUND).addCarver(Carvers.CAVE).addCarver(Carvers.CANYON);
+            builder.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, ACPlacedFeatures.GRAVEL_PILE_PLACEMENT);
+            BiomeDefaultFeatures.addDefaultOres(builder);
+            BiomeDefaultFeatures.addFossilDecoration(builder);
+            BiomeDefaultFeatures.addDefaultMushrooms(builder);
+            BiomeDefaultFeatures.addDefaultMonsterRoom(builder);
+            BiomeDefaultFeatures.addDefaultSprings(builder);
         }
 
         @Override
         public void specialEffects(BiomeSpecialEffects.Builder builder) {
-
+            builder.waterColor(0x3f76e4);
         }
     };
 
@@ -81,6 +89,7 @@ public interface ACBiomes {
 
     static void bootstrap(BootstrapContext<Biome> context) {
         context.register(AMBER_CAVES, AMBER_CAVES_BIOME.create(context));
+        context.register(ASHEN_CAVES, ASHEN_CAVES_BIOME.create(context));
     }
 
     static ResourceKey<Biome> register(String name) {

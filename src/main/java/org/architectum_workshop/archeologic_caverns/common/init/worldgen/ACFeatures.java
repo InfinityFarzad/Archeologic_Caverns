@@ -11,10 +11,7 @@ import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.valueproviders.ConstantFloat;
-import net.minecraft.util.valueproviders.ConstantInt;
-import net.minecraft.util.valueproviders.UniformFloat;
-import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.util.valueproviders.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
@@ -26,6 +23,7 @@ import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
 import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlocks;
 import org.architectum_workshop.archeologic_caverns.common.worldgen.feature.AmberColumnFeature;
+import org.architectum_workshop.archeologic_caverns.common.worldgen.feature.GravelPileFeature;
 import org.architectum_workshop.archeologic_caverns.common.worldgen.feature.SaltClusterFeature;
 
 
@@ -36,10 +34,12 @@ public interface ACFeatures {
     ResourceKey<Feature> AMBER_SPIKE_KEY = createKey("amber_spike");
     ResourceKey<Feature> AMBER_CAVE_DEEPSLATE_BLOB = createKey("amber_cave_deepslate_blob");
     ResourceKey<Feature> AMBER_CAVE_SEEPING_AVENTURINE_BLOB = createKey("amber_cave_seeping_aventurine_blob");
+    ResourceKey<Feature> GRAVEL_PILE_KEY = createKey("gravel_pile");
 
     private static void registerFeatureTypes() {
         Registry.register(BuiltInRegistries.FEATURE_TYPE, ResourceKey.create(Registries.FEATURE_TYPE, ArcheologicCaverns.id("salt_cluster")), SaltClusterFeature.CODEC);
         Registry.register(BuiltInRegistries.FEATURE_TYPE, ResourceKey.create(Registries.FEATURE_TYPE, ArcheologicCaverns.id("amber_column")), AmberColumnFeature.CODEC);
+        Registry.register(BuiltInRegistries.FEATURE_TYPE, ResourceKey.create(Registries.FEATURE_TYPE, ArcheologicCaverns.id("gravel_pile")), GravelPileFeature.CODEC);
     }
 
     static void bootstrap(BootstrapContext<Feature> context) {
@@ -66,7 +66,7 @@ public interface ACFeatures {
         //, new PlacementModifier[]{EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 12), OffsetPlacement.vertical(ConstantInt.of(1))}
         context.register(AMBER_CAVE_DEEPSLATE_BLOB, new ReplaceBlobsFeature(ACBlocks.AVENTURINE.defaultBlockState(), Blocks.DEEPSLATE.defaultBlockState(), UniformInt.of(2, 5)));
         context.register(AMBER_CAVE_SEEPING_AVENTURINE_BLOB, new ReplaceBlobsFeature(ACBlocks.AVENTURINE.defaultBlockState(), ACBlocks.SEEPING_AVENTURINE.defaultBlockState(), UniformInt.of(2, 5)));
-
+        context.register(GRAVEL_PILE_KEY, new GravelPileFeature(UniformInt.of(2, 3), UniformInt.of(1, 3)));
     }
 
     static ResourceKey<Feature> createKey(String name) {

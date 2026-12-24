@@ -19,7 +19,7 @@ public class ACBiomeTags extends FabricTagsProvider<Biome> {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
-        builder(ConventionalBiomeTags.IS_CAVE).addOptional(ACBiomes.AMBER_CAVES);
-        builder(BiomeTags.IS_OVERWORLD).addOptional(ACBiomes.AMBER_CAVES);
+        builder(ConventionalBiomeTags.IS_CAVE).addOptional(ACBiomes.AMBER_CAVES).addOptional(ACBiomes.ASHEN_CAVES);
+        builder(BiomeTags.IS_OVERWORLD).addOptional(ACBiomes.AMBER_CAVES).addOptional(ACBiomes.ASHEN_CAVES);
     }
 }

@@ -1,0 +1,13 @@
+{
+  "type": "archeologic_caverns:gravel_pile",
+  "layers": {
+    "type": "minecraft:uniform",
+    "max_inclusive": 3,
+    "min_inclusive": 1
+  },
+  "xy": {
+    "type": "minecraft:uniform",
+    "max_inclusive": 3,
+    "min_inclusive": 2
+  }
+}

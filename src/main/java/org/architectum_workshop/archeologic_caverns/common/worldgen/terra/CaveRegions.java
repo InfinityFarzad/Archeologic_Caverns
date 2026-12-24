@@ -1,4 +1,4 @@
-package org.architectum_workshop.archeologic_caverns.common.worldgen;
+package org.architectum_workshop.archeologic_caverns.common.worldgen.terra;
 
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.Registry;
@@ -34,13 +34,13 @@ public class CaveRegions extends Region {
                 .weirdness(ParameterUtils.Weirdness.FULL_RANGE)
                 .build().forEach(point -> builder.add(point, ACBiomes.AMBER_CAVES));
 
-/*        new ParameterUtils.ParameterPointListBuilder()
-                .temperature(ParameterUtils.Temperature.COOL)
-                .humidity(ParameterUtils.Humidity.NEUTRAL)
-                .erosion(ParameterUtils.Erosion.span(ParameterUtils.Erosion.EROSION_2, ParameterUtils.Erosion.EROSION_3))
+        new ParameterUtils.ParameterPointListBuilder()
+                .temperature(ParameterUtils.Temperature.span(ParameterUtils.Temperature.COOL, ParameterUtils.Temperature.ICY))
+                .humidity(ParameterUtils.Humidity.FULL_RANGE)
+                .erosion(ParameterUtils.Erosion.span(ParameterUtils.Erosion.EROSION_0, ParameterUtils.Erosion.EROSION_1))
                 .depth(ParameterUtils.Depth.UNDERGROUND)
                 .weirdness(ParameterUtils.Weirdness.FULL_RANGE)
-                .build().forEach(point -> builder.add(point, ACBiomes.ASHERN_CAVES));*/
+                .build().forEach(point -> builder.add(point, ACBiomes.ASHEN_CAVES));
         builder.build().forEach(mapper);
     }
 }

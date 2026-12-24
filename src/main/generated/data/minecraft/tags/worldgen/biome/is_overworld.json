@@ -3,6 +3,10 @@
     {
       "id": "archeologic_caverns:amber_caves",
       "required": false
+    },
+    {
+      "id": "archeologic_caverns:ashen_caves",
+      "required": false
     }
   ]
 }

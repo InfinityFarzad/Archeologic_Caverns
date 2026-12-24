@@ -11,7 +11,7 @@ import org.architectum_workshop.archeologic_caverns.common.init.entity.ACDamageT
 import org.architectum_workshop.archeologic_caverns.common.init.worldgen.ACBiomes;
 import org.architectum_workshop.archeologic_caverns.common.init.worldgen.ACFeatures;
 import org.architectum_workshop.archeologic_caverns.common.init.worldgen.ACPlacedFeatures;
-import org.architectum_workshop.archeologic_caverns.common.worldgen.AmberCavesSurfaceRule;
+import org.architectum_workshop.archeologic_caverns.common.worldgen.terra.AmberCavesSurfaceRule;
 
 import java.util.concurrent.CompletableFuture;
 
