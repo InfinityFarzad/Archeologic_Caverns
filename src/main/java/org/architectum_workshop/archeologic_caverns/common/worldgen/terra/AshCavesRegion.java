@@ -2,6 +2,7 @@ package org.architectum_workshop.archeologic_caverns.common.worldgen.terra;
 
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.Registry;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
@@ -15,8 +16,8 @@ import terrablender.api.VanillaParameterOverlayBuilder;
 import java.util.function.Consumer;
 
 public class AshCavesRegion extends Region {
-    public AshCavesRegion(int weight) {
-        super(ArcheologicCaverns.id("caves"), RegionType.OVERWORLD, weight);
+    public AshCavesRegion(Identifier id, int weight) {
+        super(id, RegionType.OVERWORLD, weight);
     }
 
     @Override

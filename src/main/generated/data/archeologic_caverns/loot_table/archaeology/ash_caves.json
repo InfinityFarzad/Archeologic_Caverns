@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:archaeology",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "archeologic_caverns:cleaver",
+          "quality": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "archeologic_caverns:mystery_meat",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "archeologic_caverns:plate_of_nails",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "archeologic_caverns:meat_block",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "archeologic_caverns:frozen_meat_block",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:fire_charge"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

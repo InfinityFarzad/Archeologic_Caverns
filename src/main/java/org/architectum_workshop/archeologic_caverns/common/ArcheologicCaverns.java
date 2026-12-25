@@ -19,6 +19,7 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
 import org.architectum_workshop.archeologic_caverns.client.init.ACParticles;
+import org.architectum_workshop.archeologic_caverns.common.init.ACLootTables;
 import org.architectum_workshop.archeologic_caverns.common.init.ACSounds;
 import org.architectum_workshop.archeologic_caverns.common.init.ACTags;
 import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlockEntities;
@@ -50,21 +51,27 @@ public class ArcheologicCaverns implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        ACCreativeTabs.init();
         ACItems.init();
-        ACEntities.init();
-        ACBlockEntities.init();
-        ACBlocks.init();
-        ACTags.init();
-        ACFeatures.init();
+        ACCreativeTabs.init();
         ACComponents.init();
-        ACAttachments.init();
-        ACSounds.init();
         ACToolMaterials.init();
-        ACBiomes.init();
-        ACParticles.init();
-        initEvents();
 
+        ACBlocks.init();
+        ACBlockEntities.init();
+
+        ACEntities.init();
+        ACAttachments.init();
+
+        ACLootTables.init();
+
+        ACFeatures.init();
+        ACBiomes.init();
+
+        ACSounds.init();
+        ACParticles.init();
+        ACTags.init();
+
+        initEvents();
 
         ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(id("item_worth"), new ItemWorthReloadListener());
         DefaultItemComponentEvents.MODIFY.register((context) -> context.modify(ACItems.CLEAVER.item(), i -> i.set(DataComponents.WEAPON, new Weapon(2, 1.8f))));

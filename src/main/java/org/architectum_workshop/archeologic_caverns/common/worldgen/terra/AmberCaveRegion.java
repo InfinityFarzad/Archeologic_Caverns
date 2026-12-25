@@ -2,6 +2,7 @@ package org.architectum_workshop.archeologic_caverns.common.worldgen.terra;
 
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.Registry;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
@@ -15,8 +16,8 @@ import terrablender.api.VanillaParameterOverlayBuilder;
 import java.util.function.Consumer;
 
 public class AmberCaveRegion extends Region {
-    public AmberCaveRegion(int weight) {
-        super(ArcheologicCaverns.id("caves"), RegionType.OVERWORLD, weight);
+    public AmberCaveRegion(Identifier id, int weight) {
+        super(id, RegionType.OVERWORLD, weight);
     }
 
     @Override
@@ -29,10 +30,11 @@ public class AmberCaveRegion extends Region {
                 .temperature(ParameterUtils.Temperature.span(ParameterUtils.Temperature.NEUTRAL, ParameterUtils.Temperature.HOT))
                 .humidity(ParameterUtils.Humidity.span(ParameterUtils.Humidity.DRY, ParameterUtils.Humidity.ARID))
                 .continentalness(ParameterUtils.Continentalness.span(ParameterUtils.Continentalness.NEAR_INLAND, ParameterUtils.Continentalness.FAR_INLAND))
-                .erosion(ParameterUtils.Erosion.span(ParameterUtils.Erosion.EROSION_0, ParameterUtils.Erosion.EROSION_1))
+                .erosion(ParameterUtils.Erosion.FULL_RANGE)
                 .depth(ParameterUtils.Depth.UNDERGROUND)
                 .weirdness(ParameterUtils.Weirdness.FULL_RANGE)
                 .build().forEach(point -> builder.add(point, ACBiomes.AMBER_CAVES));
 
+        builder.build().forEach(mapper);
     }
 }

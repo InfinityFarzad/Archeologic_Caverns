@@ -77,8 +77,8 @@ public interface ACBiomes {
             builder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, CavePlacements.GLOW_LICHEN);
             BiomeDefaultFeatures.addDefaultOres(builder);
             addFeatures(builder, GenerationStep.Decoration.RAW_GENERATION, ACPlacedFeatures.AMBER_SPIKE_PLACEMENT, ACPlacedFeatures.AMBER_COLUMN_PLACEMENT);
-            addFeatures(builder, GenerationStep.Decoration.UNDERGROUND_DECORATION, ACPlacedFeatures.AMBER_SPIKE_PLACEMENT, ACPlacedFeatures.AMBER_COLUMN_PLACEMENT);
-            addFeatures(builder, GenerationStep.Decoration.LOCAL_MODIFICATIONS, ACPlacedFeatures.AMBER_CAVE_DEEPSLATE_BLOB_PLACEMENT, ACPlacedFeatures.AMBER_CAVE_SEEPING_AVENTURINE_BLOB_PLACEMENT);
+            //addFeatures(builder, GenerationStep.Decoration.UNDERGROUND_DECORATION, ACPlacedFeatures.AMBER_SPIKE_PLACEMENT, ACPlacedFeatures.AMBER_COLUMN_PLACEMENT);
+            addFeatures(builder, GenerationStep.Decoration.TOP_LAYER_MODIFICATION, ACPlacedFeatures.AMBER_CAVE_DEEPSLATE_BLOB_PLACEMENT, ACPlacedFeatures.AMBER_CAVE_SEEPING_AVENTURINE_BLOB_PLACEMENT);
             BiomeDefaultFeatures.addFossilDecoration(builder);
             BiomeDefaultFeatures.addDefaultMushrooms(builder);
             BiomeDefaultFeatures.addDefaultMonsterRoom(builder);

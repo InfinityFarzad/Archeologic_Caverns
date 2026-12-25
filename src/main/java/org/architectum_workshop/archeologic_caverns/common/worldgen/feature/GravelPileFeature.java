@@ -15,6 +15,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.phys.Vec3;
+import org.architectum_workshop.archeologic_caverns.common.init.ACLootTables;
 
 public record GravelPileFeature(IntProvider xy, IntProvider layers) implements Feature {
 
@@ -70,7 +71,7 @@ public record GravelPileFeature(IntProvider xy, IntProvider layers) implements F
             setBlock(level, pos, Blocks.SUSPICIOUS_GRAVEL.defaultBlockState());
             BrushableBlockEntity entity = (BrushableBlockEntity) level.getBlockEntity(pos);
             if (entity != null) {
-                entity.setLootTable(BuiltInLootTables.TRIAL_CHAMBERS_REWARD_OMINOUS_UNIQUE, randomSource.nextInt());
+                entity.setLootTable(ACLootTables.ASH_CAVES_ARCHEOLOGY, randomSource.nextInt());
             }
         } else {
             setBlock(level, pos, gravel);

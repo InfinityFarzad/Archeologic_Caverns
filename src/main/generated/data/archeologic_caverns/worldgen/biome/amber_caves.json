@@ -89,10 +89,7 @@
       "archeologic_caverns:amber_column_placement"
     ],
     [],
-    [
-      "archeologic_caverns:deepslate_amber_placement",
-      "archeologic_caverns:aventurine_seeping_placement"
-    ],
+    [],
     [
       "minecraft:fossil_upper",
       "minecraft:fossil_lower",
@@ -120,10 +117,7 @@
       "minecraft:ore_copper",
       "minecraft:underwater_magma"
     ],
-    [
-      "archeologic_caverns:amber_spike_placement",
-      "archeologic_caverns:amber_column_placement"
-    ],
+    [],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava"
@@ -132,6 +126,10 @@
       "minecraft:glow_lichen",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal"
+    ],
+    [
+      "archeologic_caverns:deepslate_amber_placement",
+      "archeologic_caverns:aventurine_seeping_placement"
     ]
   ],
   "has_precipitation": true,

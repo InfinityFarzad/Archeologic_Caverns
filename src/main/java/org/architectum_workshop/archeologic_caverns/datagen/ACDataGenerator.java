@@ -23,6 +23,7 @@ public class ACDataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(ACBlockTagProvider::new);
         pack.addProvider(ACRecipeGenerator::new);
         pack.addProvider(ACBlockLootTableProvider::new);
+        pack.addProvider(ACLootTableProvider::new);
         pack.addProvider(ACItemTagProvider::new);
 
         pack.addProvider(ACDynamicRegistries::new);

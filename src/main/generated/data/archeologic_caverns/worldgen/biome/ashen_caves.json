@@ -16,7 +16,7 @@
       }
     ],
     "minecraft:visual/fog_color": "#000000",
-    "minecraft:visual/fog_end_distance": 15.0,
+    "minecraft:visual/fog_end_distance": 5.0,
     "minecraft:visual/fog_start_distance": 2.0
   },
   "carvers": [
