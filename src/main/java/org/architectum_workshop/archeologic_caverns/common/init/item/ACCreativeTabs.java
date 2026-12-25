@@ -33,6 +33,8 @@ public interface ACCreativeTabs {
                 output.accept(ACBlocks.BRAZIER.getBlock());
                 output.accept(ACBlocks.SOUL_BRAZIER.getBlock());
                 output.accept(ACBlocks.ALTAR.getBlock());
+                output.accept(ACBlocks.ASH_BLOCK.getBlock());
+                output.accept(ACBlocks.ASH.getBlock());
                 output.accept(ACItems.CUPRIC_STEW.item());
                 output.accept(ACItems.PLATE_OF_NAILS.item());
 

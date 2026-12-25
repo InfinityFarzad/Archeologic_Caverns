@@ -97,7 +97,7 @@ public interface ACBlocks {
     VoxelShape AVENTURINE_LANTERN_SHAPE_STANDING = Shapes.or(Block.column(8.0, 3.0, 8.0), Block.column(10.0, 8.0, 11.0), Block.column(10.0, 0.0, 3.0));
 
     RegistryBlockItem CALCITE_LANTERN = register("calcite_lantern", i -> new ExpandedLanternBlock(i, (state) -> state.getValue(BlockStateProperties.HANGING) ? CALCITE_LANTERN_SHAPE_HANGING : CALCITE_LANTERN_SHAPE_STANDING), BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN));
-    RegistryBlockItem DEEPSLATE_LANTERN = register("deepslate_lantern", i -> new ExpandedLanternBlock(i, (state) -> state.getValue(BlockStateProperties.HANGING) ? DEEPSLATE_LANTERN_SHAPE_HANGING : DEEPSLATE_LANTERN_SHAPE_STANDING), BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN));
+    RegistryBlockItem DEEPSLATE_LANTERN = register("deepslate_lantern", i -> new ExpandedLanternBlock(i, (state) -> state.getValue(BlockStateProperties.HANGING) ? DEEPSLATE_LANTERN_SHAPE_HANGING : DEEPSLATE_LANTERN_SHAPE_STANDING), BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).lightLevel((_) -> 6));
     RegistryBlockItem DRIPSTONE_LANTERN = register("dripstone_lantern", i -> new ExpandedLanternBlock(i, (state) -> state.getValue(BlockStateProperties.HANGING) ? DRIPSTONE_LANTERN_SHAPE_HANGING : DRIPSTONE_LANTERN_SHAPE_STANDING), BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN));
     RegistryBlockItem SALT_LANTERN = register("salt_lantern", i -> new ExpandedLanternBlock(i, (_) -> SALT_LANTERN_SHAPE), BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN));
     RegistryBlockItem AVENTURINE_LANTERN = register("aventurine_lantern", i -> new ExpandedLanternBlock(i, (_) -> AVENTURINE_LANTERN_SHAPE_STANDING), BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN));
@@ -110,6 +110,8 @@ public interface ACBlocks {
     RegistryBlockItem SOUL_BRAZIER = register("soul_brazier", g -> new BrazierBlock(g, false), BlockBehaviour.Properties.ofFullCopy(BRAZIER.getBlock()));
 
     RegistryBlockItem WEATHERED_DEEPSLATE = register("weathered_deepslate", ConnectingPillarBlock::new, BlockBehaviour.Properties.ofFullCopy(DEEPSLATE).forceSolidOn());
+    RegistryBlockItem ASH_BLOCK = register("ash_block", Block::new, BlockBehaviour.Properties.of().sound(SoundType.SAND));
+    RegistryBlockItem ASH = register("ash", AshLayerBlock::new, BlockBehaviour.Properties.of().sound(SoundType.SAND));
 
     //Salt
 

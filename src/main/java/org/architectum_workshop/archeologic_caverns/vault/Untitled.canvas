@@ -1,9 +1,17 @@
 {
 	"nodes":[
 		{"id":"6de1a92936abc636","type":"file","file":"Items/Amethyst Axe.md","x":0,"y":0,"width":400,"height":400},
-		{"id":"0509f9c7a3f8bc85","x":-480,"y":-240,"width":250,"height":60,"type":"text","text":"# Artifacts"}
+		{"id":"0509f9c7a3f8bc85","type":"text","text":"# Artifacts","x":-480,"y":-240,"width":250,"height":60},
+		{"id":"667f26c35126b6fb","x":-1308,"y":-10,"width":250,"height":60,"type":"text","text":"# Blocks\n\n"},
+		{"id":"cf8dcb310182d2f8","x":-1183,"y":-960,"width":250,"height":120,"type":"text","text":"# Biomes\n"},
+		{"id":"21391d8e32ac4fbf","x":-250,"y":-650,"width":250,"height":170,"type":"text","text":"### Ash Block\nfalls and turns into piles of ash"},
+		{"id":"8dfc4b241a9bc068","x":-960,"y":-685,"width":250,"height":50,"type":"text","text":"## Ashen Caves"},
+		{"id":"b0f8fa371e97a634","x":-675,"y":-530,"width":250,"height":50,"type":"text","text":"### Ash Pile Feature\n"}
 	],
 	"edges":[
-		{"id":"0c11d07c5e8bb9a3","fromNode":"0509f9c7a3f8bc85","fromSide":"bottom","toNode":"6de1a92936abc636","toSide":"top"}
+		{"id":"0c11d07c5e8bb9a3","fromNode":"0509f9c7a3f8bc85","fromSide":"bottom","toNode":"6de1a92936abc636","toSide":"top"},
+		{"id":"9250902fd5c67339","fromNode":"8dfc4b241a9bc068","fromSide":"top","toNode":"cf8dcb310182d2f8","toSide":"right"},
+		{"id":"f9567c554f34e817","fromNode":"8dfc4b241a9bc068","fromSide":"bottom","toNode":"b0f8fa371e97a634","toSide":"bottom"},
+		{"id":"8fbb5b393a6e2182","fromNode":"b0f8fa371e97a634","fromSide":"right","toNode":"21391d8e32ac4fbf","toSide":"left"}
 	]
 }
