@@ -85,8 +85,13 @@ public class ACBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 )
         ;
 
+        builder(BlockTags.MINEABLE_WITH_SHOVEL)
+                .add(ACBlocks.ASH.getBlockKey())
+                .add(ACBlocks.ASH_BLOCK.getBlockKey());
+
         builder(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(
+                        ACBlocks.WEATHERED_DEEPSLATE.getBlockKey(),
                         ACBlocks.AMBER_SPIKE.getBlockKey(),
                         ACBlocks.POLISHED_DRIPSTONE_WALL.getBlockKey(),
                         ACBlocks.POLISHED_DRIPSTONE.getBlockKey(),

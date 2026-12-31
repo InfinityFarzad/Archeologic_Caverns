@@ -166,6 +166,17 @@ public class ACRecipeGenerator extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ACBlocks.SALT_BLOCK.getBlock()), has(ACBlocks.SALT_BLOCK.getBlock()))
                         .save(output);
 
+                shaped(RecipeCategory.BUILDING_BLOCKS, ACBlocks.SEEPING_AVENTURINE.getBlock(), 2)
+                        .define('#', ACBlocks.AVENTURINE.getBlock())
+                        .define('A', ACItems.AMBER.item())
+                        .pattern("#A")
+                        .pattern("A#")
+                        .unlockedBy(getHasName(ACBlocks.AVENTURINE.getBlock()), has(ACBlocks.AVENTURINE.getBlock()))
+                        .save(output);
+                shapeless(RecipeCategory.BUILDING_BLOCKS, ACBlocks.ASH_BLOCK.getBlock(), 1)
+                        .requires(ACBlocks.ASH.getItem(), 8)
+                        .unlockedBy(getHasName(ACBlocks.ASH_BLOCK.getBlock()), has(ACBlocks.ASH_BLOCK.getBlock()))
+                        .save(output);
 
                 generateDefaultStoneBlockSet(output, this, ACBlocks.AVENTURINE.getBlock(), ACBlocks.AVENTURINE_STAIRS.getBlock(), ACBlocks.AVENTURINE_SLAB.getBlock(), ACBlocks.AVENTURINE_WALL.getBlock());
                 generateDefaultStoneBlockSet(output, this, ACBlocks.POLISHED_AVENTURINE.getBlock(), ACBlocks.POLISHED_AVENTURINE_STAIRS.getBlock(), ACBlocks.POLISHED_AVENTURINE_SLAB.getBlock(), ACBlocks.POLISHED_AVENTURINE_WALL.getBlock());

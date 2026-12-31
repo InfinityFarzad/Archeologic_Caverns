@@ -66,7 +66,7 @@ public interface ACBlocks {
     RegistryBlockItem CHISELED_DRIPSTONE = register("chiseled_dripstone", Block::new, BlockBehaviour.Properties.ofFullCopy(DRIPSTONE_BRICKS.getBlock()), true);
     RegistryBlockItem AMBER_BLOCK = register("amber_block", Block::new, BlockBehaviour.Properties.ofFullCopy(GLASS).lightLevel((_) -> 12), true);
     RegistryBlockItem AMBER_GLASS = register("amber_glass", Block::new, BlockBehaviour.Properties.ofFullCopy(GLASS).lightLevel((_) -> 12), true);
-    RegistryBlockItem AMBER_SPIKE = register("amber_spike", (properties) -> new AmberSpikeBlock(AMBER_GLASS.defaultBlockState(), properties), BlockBehaviour.Properties.ofFullCopy(Blocks.POINTED_DRIPSTONE).lightLevel((_) -> 12));
+    RegistryBlockItem AMBER_SPIKE = register("amber_spike", (properties) -> new AmberSpikeBlock(AMBER_BLOCK.defaultBlockState(), properties), BlockBehaviour.Properties.ofFullCopy(Blocks.POINTED_DRIPSTONE).randomTicks().lightLevel((_) -> 12));
 
     // Calcite
 
@@ -110,8 +110,8 @@ public interface ACBlocks {
     RegistryBlockItem SOUL_BRAZIER = register("soul_brazier", g -> new BrazierBlock(g, false), BlockBehaviour.Properties.ofFullCopy(BRAZIER.getBlock()));
 
     RegistryBlockItem WEATHERED_DEEPSLATE = register("weathered_deepslate", ConnectingPillarBlock::new, BlockBehaviour.Properties.ofFullCopy(DEEPSLATE).forceSolidOn());
-    RegistryBlockItem ASH_BLOCK = register("ash_block", Block::new, BlockBehaviour.Properties.of().sound(SoundType.SAND));
-    RegistryBlockItem ASH = register("ash", AshLayerBlock::new, BlockBehaviour.Properties.of().sound(SoundType.SAND));
+    RegistryBlockItem ASH_BLOCK = register("ash_block", Block::new, BlockBehaviour.Properties.of().sound(SoundType.SAND).destroyTime(2));
+    RegistryBlockItem ASH = register("ash", AshLayerBlock::new, BlockBehaviour.Properties.of().sound(SoundType.SAND).destroyTime(2));
 
     //Salt
 

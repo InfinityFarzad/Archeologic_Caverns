@@ -2,12 +2,23 @@ package org.architectum_workshop.archeologic_caverns.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
+import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.block.SnowLayerBlock;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlocks;
 import org.architectum_workshop.archeologic_caverns.common.init.item.ACItems;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.IntStream;
 
 public class ACBlockLootTableProvider extends FabricBlockLootSubProvider {
     protected ACBlockLootTableProvider(FabricPackOutput packOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
@@ -83,5 +94,10 @@ public class ACBlockLootTableProvider extends FabricBlockLootSubProvider {
 
         dropSelf(ACBlocks.POTENT_SALT.getBlock());
         dropSelf(ACBlocks.SALT_PRESSURE_PLATE.getBlock());
+
+        dropSelf(ACBlocks.WEATHERED_DEEPSLATE.getBlock());
+        add(ACBlocks.ASH.getBlock(), LootTable.lootTable().withPool(LootPool.lootPool().add((LootPoolEntryContainer.Builder<?>) this.applyExplosionDecay(ACBlocks.ASH.getBlock(),
+                LootItem.lootTableItem(ACBlocks.ASH.getBlock()).apply(IntStream.rangeClosed(1, 8).boxed().toList(), (value) -> SetItemCountFunction.setCount(ContextIntProviders.exactly(value)).when(MatchBlock.blockMatches(blocks, ACBlocks.ASH.getBlock(), StatePropertiesPredicate.Builder.properties().hasProperty(SnowLayerBlock.LAYERS, value))))))));
+        dropSelf(ACBlocks.ASH_BLOCK.getBlock());
     }
 }

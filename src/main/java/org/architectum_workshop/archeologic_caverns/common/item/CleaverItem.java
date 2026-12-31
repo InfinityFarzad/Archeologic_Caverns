@@ -2,6 +2,8 @@ package org.architectum_workshop.archeologic_caverns.common.item;
 
 import net.akws.chiseled_lib.common.interfaces.item.CustomAttackItem;
 import net.akws.chiseled_lib.common.interfaces.item.CustomEffectsItem;
+import net.akws.chiseled_lib.common.payload.EmitterParticlePayload;
+import net.akws.chiseled_lib.common.util.NetworkingUtil;
 import net.akws.chiseled_lib.common.util.TimerUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
@@ -14,11 +16,13 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.BlockTransformers;
+import net.minecraft.world.level.Level;
 import org.architectum_workshop.archeologic_caverns.client.init.ACParticles;
 import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
 import org.architectum_workshop.archeologic_caverns.common.init.entity.ACAttachments;
@@ -37,6 +41,10 @@ public class CleaverItem extends Item implements CustomAttackItem, CustomEffects
     }
     @Override
     public void onFullAttack(LivingEntity attacker, LivingEntity target, ItemStack stack) {
+
+        if (target.isInvulnerable() || target instanceof ArmorStand) {
+            return;
+        }
         if (attacker instanceof Player player) {
             int currentCombo = CleaverUtil.getCombo(player);
 
@@ -71,6 +79,19 @@ public class CleaverItem extends Item implements CustomAttackItem, CustomEffects
     @Override
     public Component getArtifactTooltip(ItemStack stack, Player player) {
         return Component.translatable("tooltip.archeologic_caverns.cleaver_explain").withStyle(ChatFormatting.GRAY);
+    }
+
+
+    @Override
+    public boolean hasCustomParticleLogic(ParticleType particleType, ItemStack stack, Player player, Entity target, Level level) {
+        return (particleType.equals(ParticleType.CRIT) || particleType.equals(ParticleType.ENCHANTED_CRIT));
+    }
+
+    @Override
+    public void useCustomParticleLogic(ParticleType particleType, ItemStack stack, Player player, Entity target, Level level) {
+        if (particleType.equals(ParticleType.CRIT) || particleType.equals(ParticleType.ENCHANTED_CRIT)) {
+            NetworkingUtil.sendPacketToAllNearbyClients(level, new EmitterParticlePayload(target.getId(), critParticles(player, stack)), player.position(), 25);
+        }
     }
 
     @Override
