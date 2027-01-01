@@ -20,6 +20,7 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
 import org.architectum_workshop.archeologic_caverns.client.init.ACParticles;
 import org.architectum_workshop.archeologic_caverns.common.init.ACLootTables;
+import org.architectum_workshop.archeologic_caverns.common.init.ACRecipeSerializers;
 import org.architectum_workshop.archeologic_caverns.common.init.ACSounds;
 import org.architectum_workshop.archeologic_caverns.common.init.ACTags;
 import org.architectum_workshop.archeologic_caverns.common.init.block.ACBlockEntities;
@@ -62,14 +63,16 @@ public class ArcheologicCaverns implements ModInitializer {
         ACEntities.init();
         ACAttachments.init();
 
+        ACRecipeSerializers.init();
         ACLootTables.init();
+        ACTags.init();
 
         ACFeatures.init();
         ACBiomes.init();
 
         ACSounds.init();
         ACParticles.init();
-        ACTags.init();
+
 
         initEvents();
 

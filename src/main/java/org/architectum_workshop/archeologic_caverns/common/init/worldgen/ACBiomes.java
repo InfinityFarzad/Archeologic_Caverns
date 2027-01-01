@@ -1,6 +1,5 @@
 package org.architectum_workshop.archeologic_caverns.common.init.worldgen;
 
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BiomeDefaultFeatures;
@@ -24,14 +23,14 @@ import java.util.List;
 
 public interface ACBiomes {
     ResourceKey<Biome> AMBER_CAVES = register("amber_caves");
-    ResourceKey<Biome> ASHEN_CAVES = register("ashen_caves");
+    ResourceKey<Biome> ASH_CAVES = register("ash_caves");
 
-    BiomeTemplate ASHEN_CAVES_BIOME = new BiomeTemplate() {
+    BiomeTemplate ASH_CAVES_BIOME = new BiomeTemplate() {
         @Override
         public void modify(Biome.BiomeBuilder builder) {
             builder.downfall(0.5f).temperature(0.5f);
             builder.hasPrecipitation(true);
-            builder.putAttributes(EnvironmentAttributeMap.builder().set(EnvironmentAttributes.FOG_COLOR, new Vector3f(0, 0, 0)).set(EnvironmentAttributes.FOG_END_DISTANCE, 5f).set(EnvironmentAttributes.FOG_START_DISTANCE, 2f).set(EnvironmentAttributes.AMBIENT_PARTICLES, List.of(new AmbientParticle(ParticleTypes.WHITE_ASH, 0.11f))).build());
+            builder.putAttributes(EnvironmentAttributeMap.builder().set(EnvironmentAttributes.FOG_COLOR, new Vector3f(0, 0, 0)).set(EnvironmentAttributes.FOG_END_DISTANCE, 20f).set(EnvironmentAttributes.FOG_START_DISTANCE, 4f).set(EnvironmentAttributes.AMBIENT_PARTICLES, List.of(new AmbientParticle(ParticleTypes.WHITE_ASH, 0.11f))).build());
         }
 
         @Override
@@ -95,7 +94,7 @@ public interface ACBiomes {
 
     static void bootstrap(BootstrapContext<Biome> context) {
         context.register(AMBER_CAVES, AMBER_CAVES_BIOME.create(context));
-        context.register(ASHEN_CAVES, ASHEN_CAVES_BIOME.create(context));
+        context.register(ASH_CAVES, ASH_CAVES_BIOME.create(context));
     }
 
     static ResourceKey<Biome> register(String name) {

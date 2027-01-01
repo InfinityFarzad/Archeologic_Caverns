@@ -6,7 +6,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
-import org.architectum_workshop.archeologic_caverns.common.ArcheologicCaverns;
 import org.architectum_workshop.archeologic_caverns.common.init.worldgen.ACBiomes;
 import terrablender.api.ParameterUtils;
 import terrablender.api.Region;
@@ -32,7 +31,7 @@ public class AshCavesRegion extends Region {
                 .erosion(ParameterUtils.Erosion.FULL_RANGE)
                 .depth(Climate.Parameter.span(0.5f, 0.8f))
                 .weirdness(Climate.Parameter.span(0.5f, 1f))
-                .build().forEach(point -> builder.add(point, ACBiomes.ASHEN_CAVES));
+                .build().forEach(point -> builder.add(point, ACBiomes.ASH_CAVES));
         builder.build().forEach(mapper);
     }
 }

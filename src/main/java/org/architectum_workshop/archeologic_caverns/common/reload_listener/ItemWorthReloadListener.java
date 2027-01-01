@@ -36,6 +36,8 @@ public class ItemWorthReloadListener extends SimpleReloadListener<HashMap<Identi
 
     }
 
+
+    // thank you power
     public static <T> void scanDirectory(
             final ResourceManager manager, final FileToIdConverter lister, final DynamicOps<JsonElement> ops, final Codec<T> codec, final Map<Identifier, T> result
     ) {

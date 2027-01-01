@@ -7,6 +7,7 @@ import net.minecraft.data.worldgen.material.VanillaMaterialConditions;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.material.MaterialRules;
 import net.minecraft.world.level.levelgen.material.condition.MaterialCondition;
 import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
@@ -28,9 +29,10 @@ public class CaveSurfaceRules {
     public static MaterialRule makeRules(HolderGetter<Biome> biomes, HolderGetter<MaterialCondition> conditions)
     {
         MaterialCondition onFloor = MaterialRules.getCondition(conditions, VanillaMaterialConditions.ON_FLOOR);
+        MaterialRule a = MaterialRules.ifTrue(onFloor, MaterialRules.ifTrue(MaterialRules.yBlockCheck(VerticalAnchor.absolute(0), 0), WEATHERED_DEEPSLATE));
         return MaterialRules.sequence(
                 MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ACBiomes.AMBER_CAVES), AVANTURINE),
-                MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ACBiomes.ASHEN_CAVES), MaterialRules.ifTrue(onFloor, WEATHERED_DEEPSLATE))
+                MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ACBiomes.ASH_CAVES), a)
         );
     }
 

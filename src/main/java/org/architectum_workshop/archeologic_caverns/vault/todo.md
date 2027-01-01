@@ -5,6 +5,8 @@
 	- [x] Add a crafting recipe for ash blocks.
 	- [x] Renewability of Amber Spikes through them growing off amber (blocks)
 	- [x] Add a correct and required mining tool to weathered Deepslate.
+	- [ ] Code the Recipe Provider for the Meat block.
+	- [ ] Add Custom Vaults and Spawner Variations for the Ash Caves.
 
 - [x] Cleaver -> 
 	- [x] Make blood particles sync to other clients.
@@ -12,9 +14,10 @@
 	- [ ] ~~Correct Cleaver drop rate increase.
 
 - [ ] Ash Caves ->
+	- [ ] Prevent Weathered Deepslate from spawning on stone layers.
+	- [ ] Adjust the Spawn conditions for the biome only be within areas with big caves
 	- [ ] Add Ash Pile Feature to the caves.
 	- [ ] Add Rotting Fossil Feature to the caves.
 	- [ ] The Weathered Storage ->
 		- [ ] Build all the structure rooms.
 		- [ ] Move them to actual structure files.
-		- [ ] 
